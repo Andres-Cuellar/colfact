@@ -24,55 +24,55 @@ const usecaseTabsData: UsecaseTabType[] = [
   {
     id: 'tabs-item-1',
     targetId: '#tabs-1',
-    label: 'Professionals',
-    icon: 'lucide:briefcase-business',
+    label: 'CRM → Factura',
+    icon: 'lucide:database',
     image: stepImage01,
-    alt: 'Professionals',
-    description: 'For people balancing classes, projects, and long study sessions.',
-    statValue: '14',
-    statLabel: 'Study sessions logged each week',
+    alt: 'Venta cerrada en CRM',
+    description: 'El lead pasa a "Ganado" en tu CRM y recibe su factura por correo o SMS al instante.',
+    statValue: '1 POST',
+    statLabel: 'para emitir la factura',
     isActive: true,
   },
   {
     id: 'tabs-item-2',
     targetId: '#tabs-2',
-    label: 'Students',
-    icon: 'lucide:graduation-cap',
+    label: 'Pago → DIAN',
+    icon: 'lucide:credit-card',
     image: stepImage02,
-    alt: 'Students',
-    description: 'For people juggling work, family routines, and personal goals.',
-    statValue: '12',
-    statLabel: 'Routines completed weekly',
+    alt: 'Pago confirmado en pasarela',
+    description: 'Al confirmarse el cobro en Stripe o tu pasarela, el webhook dispara la emisión fiscal sin intervención humana.',
+    statValue: '100%',
+    statLabel: 'emisión automática',
   },
   {
     id: 'tabs-item-3',
     targetId: '#tabs-3',
-    label: 'Remote Workers',
-    icon: 'lucide:briefcase-business',
+    label: 'Agencias',
+    icon: 'lucide:building-2',
     image: stepImage03,
-    alt: 'Remote Workers',
-    description: 'Focus blocks, breaks, and shutdown routines help keep momentum.',
-    statValue: '40',
-    statLabel: 'Sessions completed monthly',
+    alt: 'Panel para agencias',
+    description: 'Gestiona 10 o 50 clientes con llaves de API separadas, cuotas y estados por empresa.',
+    statValue: '50+',
+    statLabel: 'clientes por panel',
   },
   {
     id: 'tabs-item-4',
     targetId: '#tabs-4',
-    label: 'Busy Parents',
-    icon: 'lucide:users',
+    label: 'Webhooks',
+    icon: 'lucide:webhook',
     image: stepImage04,
-    alt: 'Professionals',
-    description: 'For anyone handling long workdays, shifting priorities, and tight deadlines.',
-    statValue: '87%',
-    statLabel: 'Weekly consistency',
+    alt: 'Webhooks en tiempo real',
+    description: 'Recibe invoice.accepted o invoice.rejected al instante y actualiza tu CRM sin polling.',
+    statValue: '< 1 s',
+    statLabel: 'de latencia',
   },
 ]
 
-const hashtagsData: string[] = ['#fitness enthusiasts', '#creatives', '#entrepreneurs', '#freelancers', '#new habit builders', '#deep-work lovers']
+const hashtagsData: string[] = ['#n8n', '#Make', '#Zapier', '#GoHighLevel', '#HubSpot', '#Node.js']
 
 const Work = () => {
   return (
-    <section className="relative" id="usecase">
+    <section className="relative scroll-mt-24 lg:scroll-mt-28" id="usecase">
       <div
         className="pointer-events-none absolute inset-0 z-0 opacity-60"
         style={{
@@ -82,12 +82,12 @@ const Work = () => {
       ></div>
 
       <div className="relative z-10 container rounded-2xl bg-white object-cover p-8.5 text-center lg:mx-auto lg:p-25" style={{ backgroundImage: `url(${vector10.src})` }}>
-        <span className="border-default-200 text-default-800 mb-3.5 inline-block rounded-full border bg-white px-5 py-1.5 text-sm font-medium">Fits every lifestyle</span>
+        <span className="border-default-200 text-default-800 mb-3.5 inline-block rounded-full border bg-white px-5 py-1.5 text-sm font-medium">Casos de uso reales</span>
 
         <h2 className="text-default-900 mb-8 text-2xl leading-[1.1] font-medium tracking-normal md:mb-12.5 md:text-4xl lg:text-5xl">
-          Adapted for the way
+          Flujos que resuelven
           <br className="hidden md:block" />
-          you live and work
+          dolores reales
         </h2>
 
         <nav className="mb-7.5 flex flex-wrap justify-center gap-2.5 md:gap-5" aria-label="Tabs" role="tablist">
@@ -126,7 +126,7 @@ const Work = () => {
         </div>
 
         <div className="mt-6 md:mt-12.5">
-          <p className="text-default-800 mb-2.5 text-sm font-medium">And for every kind of daily rhythm</p>
+          <p className="text-default-800 mb-2.5 text-sm font-medium">Compatible con tu stack actual</p>
           <div className="flex flex-wrap justify-center gap-2.5 md:gap-6.5">
             {hashtagsData.map((tag, idx) => (
               <span key={idx} className="text-default-900 text-sm font-medium transition-colors">

@@ -4,21 +4,24 @@ type ReachUsCardType = {
   icon: string
   iconBgClass: string
   title: string
-  email: string
+  value: string
+  href: string
 }
 
 const reachUsData: ReachUsCardType[] = [
   {
     icon: 'lucide:headset',
     iconBgClass: 'bg-primary-3',
-    title: 'Support Email',
-    email: 'support@habitline.app',
+    title: 'Soporte técnico',
+    value: 'info@conexusit.com',
+    href: 'mailto:info@conexusit.com',
   },
   {
     icon: 'lucide:handshake',
     iconBgClass: 'bg-primary-8',
-    title: 'Business / Partnerships',
-    email: 'hello@habitline.app',
+    title: 'Agencias y alianzas',
+    value: '(+57) 322 425 0911',
+    href: 'https://wa.link/jmr94d',
   },
 ]
 
@@ -27,7 +30,7 @@ const ReachUs = () => {
     <section className="py-20 md:py-25 lg:py-50">
       <div className="container">
         <div className="mb-8 text-center md:mb-12.5">
-          <h3 className="text-4xl font-medium lg:text-5xl">Reach us directly</h3>
+          <h3 className="text-4xl font-medium lg:text-5xl">Habla con el equipo</h3>
         </div>
 
         <div className="mx-auto grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-7.5 lg:w-3xl">
@@ -38,8 +41,8 @@ const ReachUs = () => {
               </div>
               <div>
                 <h4 className="text-default-900 mb-2.5 text-xl font-medium md:mb-5 md:text-2xl">{item.title}</h4>
-                <a href={`mailto:${item.email}`} className="hover:text-default-800 decoration-2 underline-offset-4 hover:underline">
-                  {item.email}
+                <a href={item.href} className="hover:text-default-800 decoration-2 underline-offset-4 hover:underline" target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+                  {item.value}
                 </a>
               </div>
             </div>

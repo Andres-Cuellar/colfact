@@ -1,0 +1,276 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Conexus-IT API",
+    "version": "1.0.0",
+    "description": "API REST de facturación electrónica para agencias y desarrolladores. Emite, consulta y automatiza documentos fiscales desde tu CRM, n8n, Make o backend.",
+    "contact": {
+      "name": "Conexus-IT",
+      "url": "https://www.conexusit.com",
+      "email": "info@conexusit.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api-sandbox.conexusit.com/v1",
+      "description": "Sandbox (documentos de prueba)"
+    },
+    {
+      "url": "https://api.conexusit.com/v1",
+      "description": "Producción"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    { "name": "Facturas", "description": "Emisión y consulta de facturas electrónicas." },
+    { "name": "Notas crédito", "description": "Anulación total o parcial de facturas." },
+    { "name": "Webhooks", "description": "Suscripciones a eventos de facturación." }
+  ],
+  "paths": {
+    "/invoices": {
+      "post": {
+        "tags": ["Facturas"],
+        "summary": "Emitir factura",
+        "description": "Crea y envía una factura electrónica. Usa Idempotency-Key para evitar duplicados en reintentos.",
+        "operationId": "createInvoice",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Identificador único de la operación, por ejemplo el ID del negocio en tu CRM."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateInvoiceRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Factura emitida",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Invoice" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "422": { "$ref": "#/components/responses/FiscalValidation" },
+          "429": { "$ref": "#/components/responses/RateLimited" }
+        }
+      },
+      "get": {
+        "tags": ["Facturas"],
+        "summary": "Listar facturas",
+        "operationId": "listInvoices",
+        "parameters": [
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["draft", "issued", "accepted", "rejected"] } },
+          { "name": "external_id", "in": "query", "schema": { "type": "string" } },
+          { "name": "from", "in": "query", "schema": { "type": "string", "format": "date" } },
+          { "name": "to", "in": "query", "schema": { "type": "string", "format": "date" } },
+          { "name": "cursor", "in": "query", "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 20, "maximum": 100 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Listado paginado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": { "type": "array", "items": { "$ref": "#/components/schemas/Invoice" } },
+                    "next_cursor": { "type": ["string", "null"] }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+    "/invoices/{id}": {
+      "get": {
+        "tags": ["Facturas"],
+        "summary": "Consultar factura",
+        "operationId": "getInvoice",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Factura encontrada",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Invoice" }
+              }
+            }
+          },
+          "404": { "description": "No encontrada" },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+    "/credit-notes": {
+      "post": {
+        "tags": ["Notas crédito"],
+        "summary": "Emitir nota crédito",
+        "description": "Anula total o parcialmente una factura emitida.",
+        "operationId": "createCreditNote",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["invoice_id", "reason"],
+                "properties": {
+                  "invoice_id": { "type": "string" },
+                  "reason": { "type": "string" },
+                  "amount": { "type": "number", "description": "Omitir para anulación total." }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Nota crédito emitida" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "422": { "$ref": "#/components/responses/FiscalValidation" }
+        }
+      }
+    },
+    "/webhooks": {
+      "post": {
+        "tags": ["Webhooks"],
+        "summary": "Registrar webhook",
+        "operationId": "createWebhook",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["url", "events"],
+                "properties": {
+                  "url": { "type": "string", "format": "uri" },
+                  "events": {
+                    "type": "array",
+                    "items": { "type": "string", "enum": ["invoice.issued", "invoice.accepted", "invoice.rejected"] }
+                  },
+                  "secret": { "type": "string", "description": "Se usa para firmar el header X-ConexusIT-Signature." }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Webhook registrado" },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "API key de sandbox (cxs_test_) o producción (cxs_live_)."
+      }
+    },
+    "schemas": {
+      "Customer": {
+        "type": "object",
+        "required": ["document_type", "document_number", "name", "email"],
+        "properties": {
+          "document_type": { "type": "string", "enum": ["NIT", "CC", "CE", "PASSPORT"] },
+          "document_number": { "type": "string" },
+          "name": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "address": { "type": "string" },
+          "phone": { "type": "string" }
+        }
+      },
+      "InvoiceItem": {
+        "type": "object",
+        "required": ["description", "quantity", "unit_price"],
+        "properties": {
+          "description": { "type": "string" },
+          "quantity": { "type": "number" },
+          "unit_price": { "type": "number" },
+          "tax_rate": { "type": "number", "description": "Porcentaje de IVA, por ejemplo 19." },
+          "discount": { "type": "number" }
+        }
+      },
+      "CreateInvoiceRequest": {
+        "type": "object",
+        "required": ["customer", "items", "payment_method", "currency"],
+        "properties": {
+          "customer": { "$ref": "#/components/schemas/Customer" },
+          "items": { "type": "array", "items": { "$ref": "#/components/schemas/InvoiceItem" } },
+          "payment_method": { "type": "string", "enum": ["CASH", "CARD", "TRANSFER", "CREDIT"] },
+          "currency": { "type": "string", "default": "COP" },
+          "external_id": { "type": "string", "description": "ID del negocio en tu CRM." },
+          "notes": { "type": "string" }
+        }
+      },
+      "Invoice": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "example": "inv_01J8Z3K4M2" },
+          "number": { "type": "string", "example": "FE-1042" },
+          "status": { "type": "string", "enum": ["draft", "issued", "accepted", "rejected"] },
+          "cufe": { "type": "string" },
+          "subtotal": { "type": "number" },
+          "tax": { "type": "number" },
+          "total": { "type": "number" },
+          "currency": { "type": "string" },
+          "pdf_url": { "type": "string", "format": "uri" },
+          "xml_url": { "type": "string", "format": "uri" },
+          "created_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": { "type": "string" },
+          "message": { "type": "string" },
+          "details": { "type": "object", "additionalProperties": true }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Payload inválido",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      },
+      "Unauthorized": {
+        "description": "API key inválida o ausente",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      },
+      "FiscalValidation": {
+        "description": "Validación fiscal fallida",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      },
+      "RateLimited": {
+        "description": "Límite de solicitudes alcanzado",
+        "headers": {
+          "Retry-After": { "schema": { "type": "integer" }, "description": "Segundos antes de reintentar." }
+        },
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      }
+    }
+  }
+}

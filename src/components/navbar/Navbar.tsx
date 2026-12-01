@@ -1,7 +1,5 @@
 'use client'
 
-import appStoreIcon from '@/assets/images/icons/app-store.svg'
-import playStoreIcon from '@/assets/images/icons/play-store.svg'
 import logo from '@/assets/images/logo.svg'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
@@ -15,21 +13,19 @@ export type NavItem = {
 }
 
 const navItems: NavItem[] = [
-  { label: 'Features', href: '/home#features' },
-  { label: 'Usecase', href: '/home#usecase' },
-  { label: 'Metrics', href: '/home#metrics' },
-  { label: 'Smart Assist', href: '/home#smart-assist' },
+  { label: 'Producto', href: '/home#features' },
+  { label: 'Casos de uso', href: '/home#usecase' },
+  { label: 'Integraciones', href: '/home#integraciones' },
+  { label: 'Documentación', href: '/docs' },
 ]
 
 const dropdownItems: NavItem[] = [
-  { label: 'Home', href: '/home' },
-  { label: 'About', href: '/about' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Contact', href: '/contact' },
-  { label: 'Waitlist', href: '/waitlist' },
-  { label: 'Download', href: '/download' },
-  { label: 'FAQs', href: '/faqs' },
-  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Inicio', href: '/home' },
+  { label: 'Documentación', href: '/docs' },
+  { label: 'Contacto', href: '/contact' },
+  { label: 'Precios', href: 'https://www.conexusit.com/facturacion-electronica-precios/' },
+  { label: 'Nosotros', href: 'https://www.conexusit.com/por-que-conexus-it/' },
+  { label: 'Privacidad', href: 'https://www.conexusit.com/politicas-de-privacidad-y-seguridad/' },
 ]
 
 const Navbar = () => {
@@ -37,7 +33,6 @@ const Navbar = () => {
   const [currentHash, setCurrentHash] = useState('')
 
   useEffect(() => {
-    setCurrentHash(window.location.hash)
     const handleHashChange = () => {
       setCurrentHash(window.location.hash)
     }
@@ -46,9 +41,8 @@ const Navbar = () => {
   }, [])
 
   const closeMenu = () => {
-    const overlay = document.getElementById('mobile-menu')
-    if (overlay && (window as any).HSOverlay) {
-      ;(window as any).HSOverlay.close(overlay)
+    if (document.getElementById('mobile-menu') && window.HSOverlay) {
+      window.HSOverlay.close('#mobile-menu')
     }
   }
 
@@ -56,8 +50,9 @@ const Navbar = () => {
     if (!window.location.hash) {
       window.scrollTo(0, 0)
     }
-    setCurrentHash(window.location.hash)
-    closeMenu()
+    if (document.getElementById('mobile-menu') && window.HSOverlay) {
+      window.HSOverlay.close('#mobile-menu')
+    }
   }, [pathname])
 
   useEffect(() => {
@@ -82,7 +77,7 @@ const Navbar = () => {
     if (normalizedPathname !== '/home') return
 
     const handleScrollSpy = () => {
-      const sections = ['features', 'usecase', 'metrics', 'smart-assist']
+      const sections = ['features', 'usecase', 'integraciones', 'smart-assist']
       const scrollPosition = window.scrollY + window.innerHeight / 3
 
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 50) {
@@ -209,22 +204,23 @@ const Navbar = () => {
             <div className="hidden h-2.5 w-full transition-all duration-500 ease-in-out in-[.nav-sticky-on]:w-2.5 lg:flex"></div>
 
             <div className="flex items-center gap-1.25 rounded-[20px] bg-white p-1.5 shadow-lg lg:shadow-lg">
-              <a href="https://www.apple.com/in/app-store/" target="_blank" aria-label="App Store" className="bg-default-200 group relative flex size-8.75 items-center justify-center overflow-hidden rounded-lg transition-all duration-300 md:h-12.5 md:w-12.5 md:rounded-2xl">
+              <a href="https://app.conexusit.com/auth" target="_blank" rel="noopener noreferrer" aria-label="Iniciar sesión" className="bg-default-200 group relative flex size-8.75 items-center justify-center overflow-hidden rounded-lg transition-all duration-300 md:h-12.5 md:w-12.5 md:rounded-2xl">
                 <div className="relative flex items-center justify-center overflow-hidden">
-                  <Image src={appStoreIcon} alt="Icon" className="size-4.5 transition-transform duration-300 group-hover:-translate-y-6 md:size-6" />
-                  <Image src={appStoreIcon} alt="Icon" className="absolute size-4.5 translate-y-6 transition-transform duration-300 group-hover:translate-y-0 md:size-6" />
+                  <Icon icon="tabler:user-circle" className="size-4.5 transition-transform duration-300 group-hover:-translate-y-6 md:size-6" />
+                  <Icon icon="tabler:user-circle" className="absolute size-4.5 translate-y-6 transition-transform duration-300 group-hover:translate-y-0 md:size-6" />
                 </div>
               </a>
 
               <a
-                href="https://play.google.com/store/games?device=windows"
+                href="https://wa.link/jmr94d"
                 target="_blank"
-                aria-label="App Store"
+                rel="noopener noreferrer"
+                aria-label="Hablar con ventas"
                 className="bg-default-200 group relative flex size-8.75 items-center justify-center overflow-hidden rounded-lg transition-all duration-300 md:h-12.5 md:w-12.5 md:rounded-2xl"
               >
                 <div className="relative flex items-center justify-center overflow-hidden">
-                  <Image src={playStoreIcon} alt="Icon" className="size-4.5 transition-transform duration-300 group-hover:-translate-y-6 md:size-6" />
-                  <Image src={playStoreIcon} alt="Icon" className="absolute size-4.5 translate-y-6 transition-transform duration-300 group-hover:translate-y-0 md:size-6" />
+                  <Icon icon="tabler:brand-whatsapp" className="size-4.5 transition-transform duration-300 group-hover:-translate-y-6 md:size-6" />
+                  <Icon icon="tabler:brand-whatsapp" className="absolute size-4.5 translate-y-6 transition-transform duration-300 group-hover:translate-y-0 md:size-6" />
                 </div>
               </a>
 

@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "Conexus-IT API · Sandbox",
+    "description": "Colección de ejemplo para emitir y consultar facturas electrónicas en el sandbox de Conexus-IT.\n\n1. Duplica el entorno y reemplaza `apiKey` por tu llave de prueba.\n2. Ejecuta \"Emitir factura\".\n3. Usa el `id` de la respuesta en \"Consultar factura\".\n\nDocumentación: https://conexusit.com/docs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Emitir factura",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Factura emitida', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.collectionVariables.set('invoiceId', body.id);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "deal_4821" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"document_type\": \"NIT\",\n    \"document_number\": \"900123456\",\n    \"name\": \"Acme Colombia S.A.S.\",\n    \"email\": \"facturacion@acme.co\"\n  },\n  \"items\": [\n    {\n      \"description\": \"Plan Smart - mensual\",\n      \"quantity\": 1,\n      \"unit_price\": 265000,\n      \"tax_rate\": 19\n    }\n  ],\n  \"payment_method\": \"CARD\",\n  \"currency\": \"COP\",\n  \"external_id\": \"deal_4821\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/invoices",
+          "host": ["{{baseUrl}}"],
+          "path": ["invoices"]
+        }
+      }
+    },
+    {
+      "name": "Consultar factura",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/invoices/{{invoiceId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["invoices", "{{invoiceId}}"]
+        }
+      }
+    },
+    {
+      "name": "Listar facturas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/invoices?status=accepted&limit=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["invoices"],
+          "query": [
+            { "key": "status", "value": "accepted" },
+            { "key": "limit", "value": "20" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Registrar webhook",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://tu-dominio.com/webhooks/conexusit\",\n  \"events\": [\"invoice.issued\", \"invoice.accepted\", \"invoice.rejected\"],\n  \"secret\": \"whsec_reemplaza_esto\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/webhooks",
+          "host": ["{{baseUrl}}"],
+          "path": ["webhooks"]
+        }
+      }
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{apiKey}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://api-sandbox.conexusit.com/v1" },
+    { "key": "apiKey", "value": "cxs_test_reemplaza_esto" },
+    { "key": "invoiceId", "value": "" }
+  ]
+}

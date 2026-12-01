@@ -80,7 +80,7 @@ const StorySlider = () => {
   const lgRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    let lgInstance: any
+    let lgInstance: ReturnType<typeof lightGallery> | undefined
     if (lgRef.current) {
       lgInstance = lightGallery(lgRef.current, {
         selector: '[data-toggle="video"]',

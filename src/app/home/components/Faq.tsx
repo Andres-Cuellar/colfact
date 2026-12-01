@@ -13,28 +13,28 @@ type AccordionItemType = {
 const faqItemsData: AccordionItemType[] = [
   {
     id: 'hs-collapse-one',
-    question: 'How many habits can I track?',
-    answer: 'You can track unlimited habits, giving you complete freedom to create and organize.',
+    question: '¿Cómo solicito acceso al sandbox?',
+    answer: 'Escríbenos desde la página de contacto con tu nombre, email corporativo y el CRM o stack que usas. Revisamos el caso y enviamos las credenciales de prueba en un día hábil.',
   },
   {
     id: 'hs-collapse-two',
-    question: 'Do reminders work across all devices?',
-    answer: 'Yes. Your reminders sync automatically and trigger on any device where Habitline is installed.',
+    question: '¿El sandbox emite facturas reales?',
+    answer: 'No. El entorno de sandbox está aislado de producción y no genera documentos fiscales reales. Puedes probar todos los escenarios sin riesgo.',
   },
   {
     id: 'hs-collapse-three',
-    question: 'What happens if I miss a day?',
-    answer: 'If you miss a day, nothing drastic happens your progress is still saved, and you can pick up right where you left off.',
+    question: '¿Qué necesito para integrar mi CRM?',
+    answer: 'Una API key y un disparador: un webhook o un nodo HTTP en n8n, Make o Zapier. Para integraciones propias puedes usar la API REST desde tu backend.',
   },
   {
     id: 'hs-collapse-four',
-    question: 'Can I create routines for different times of day?',
-    answer: 'Yes, you can create routines for different times of the day. Organize your habits into morning, afternoon, or evening blocks.',
+    question: '¿Cómo funcionan los webhooks?',
+    answer: 'Registras una URL y recibes eventos como invoice.issued, invoice.accepted o invoice.rejected en tiempo real, firmados para que puedas verificar su origen.',
   },
   {
     id: 'hs-collapse-five',
-    question: 'Is Habitline free to use?',
-    answer: 'Habitline is free to use with essential features available at no cost. You can track habits, create routines, and set basic reminders.',
+    question: '¿Puedo gestionar varios clientes?',
+    answer: 'Sí. Cada empresa puede tener sus propias llaves de API y credenciales, lo que permite administrar 10 o 50 clientes desde un solo entorno.',
   },
 ]
 
@@ -51,8 +51,8 @@ const Faq = () => {
         <div className="grid grid-cols-1 items-start gap-7.5 md:grid-cols-3 lg:grid-cols-12 lg:gap-25">
           <div className="col-span-1 space-y-10 lg:col-span-5 lg:space-y-20">
             <div className="space-y-4">
-              <span className="border-default-200 text-default-800 mb-2.5 inline-block rounded-full border bg-white px-5 py-1.5 text-sm font-medium">Common Questions</span>
-              <h2 className="text-default-950 text-2xl leading-normal font-medium tracking-normal md:text-4xl lg:text-5xl">Frequently asked questions</h2>
+              <span className="border-default-200 text-default-800 mb-2.5 inline-block rounded-full border bg-white px-5 py-1.5 text-sm font-medium">Preguntas frecuentes</span>
+              <h2 className="text-default-950 text-2xl leading-normal font-medium tracking-normal md:text-4xl lg:text-5xl">Preguntas frecuentes</h2>
             </div>
 
             <div className="space-y-6 rounded-2xl bg-white p-5 shadow-xl shadow-zinc-200/50 md:p-7.5">
@@ -60,14 +60,14 @@ const Faq = () => {
                 <Icon icon="lucide:headset" className="size-6 text-white" />
               </div>
               <div className="space-y-6">
-                <h3 className="text-default-950 mb-3.5 text-xl font-medium md:text-2xl">Can't find your answer?</h3>
-                <Link href="" className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-black px-8.5 text-nowrap text-white shadow-xl transition-all duration-300 hover:scale-95">
+                <h3 className="text-default-950 mb-3.5 text-xl font-medium md:text-2xl">¿No encuentras tu respuesta?</h3>
+                <Link href="/contact" className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-black px-8.5 text-nowrap text-white shadow-xl transition-all duration-300 hover:scale-95">
                   <span className="relative inline-flex flex-col items-center transition-transform duration-300 group-hover:-translate-y-full">
                     <span className="flex h-14 items-center gap-3">
-                      <span className="font-medium">Contact us</span>
+                      <span className="font-medium">Hablar con el equipo</span>
                     </span>
                     <span className="absolute top-full flex h-14 items-center gap-3">
-                      <span className="font-medium">Contact us</span>
+                      <span className="font-medium">Hablar con el equipo</span>
                     </span>
                   </span>
                 </Link>
