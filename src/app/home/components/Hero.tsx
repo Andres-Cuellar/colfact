@@ -70,21 +70,24 @@ const Hero = () => {
               </div>
             </div>
 
-            <div className="relative -z-20! mt-54 h-144 w-75 overflow-hidden rounded-[28px] border border-white/10 bg-[#101010]/95 shadow-2xl backdrop-blur-xl md:mt-0 lg:w-90">
+            <div className="relative -z-20! mt-54 h-144 w-82 overflow-hidden rounded-[28px] border border-white/10 bg-[#101010]/95 text-left shadow-2xl backdrop-blur-xl sm:w-100 md:mt-0 md:w-110 lg:w-120">
               <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
                 <div className="flex items-center gap-1.5">
                   <span className="size-2 rounded-full bg-white/20"></span>
                   <span className="size-2 rounded-full bg-white/20"></span>
                   <span className="size-2 rounded-full bg-white/20"></span>
                 </div>
-                <span className="font-mono text-[10px] text-white/40">api.conexusit.com</span>
+                <span className="flex items-center gap-2 font-mono text-[10px] text-white/40">
+                  api.conexusit.com
+                  <span className="rounded-full bg-emerald-400/10 px-2 py-0.5 font-medium text-emerald-300">200 OK</span>
+                </span>
               </div>
 
-              <div className="p-4 font-mono text-[10px] leading-[1.9] text-white/70 md:p-5 md:text-[11px]">
+              <div className="p-4 font-mono text-[10.5px] leading-[1.7] text-white/70 md:p-5 md:text-[11px]">
                 <p>
                   <span className="text-emerald-300">POST</span> <span className="text-white">/v1/invoices</span>
                 </p>
-                <p className="mt-1 text-white/35">Authorization: Bearer ••••</p>
+                <p className="mt-1 text-white/35">Authorization: Bearer ••••••••</p>
 
                 <p className="mt-4 text-white/50">{'{'}</p>
                 <p className="ps-3">
@@ -94,38 +97,31 @@ const Hero = () => {
                   <span className="text-sky-300">&quot;document_number&quot;</span>: <span className="text-emerald-300">&quot;900123456&quot;</span>,
                 </p>
                 <p className="ps-6">
-                  <span className="text-sky-300">&quot;name&quot;</span>: <span className="text-emerald-300">&quot;Acme Colombia&quot;</span>
+                  <span className="text-sky-300">&quot;name&quot;</span>: <span className="text-emerald-300">&quot;Acme Colombia S.A.S.&quot;</span>,
+                </p>
+                <p className="ps-6">
+                  <span className="text-sky-300">&quot;email&quot;</span>: <span className="text-emerald-300">&quot;facturacion@acme.co&quot;</span>
                 </p>
                 <p className="ps-3">{'}'},</p>
                 <p className="ps-3">
                   <span className="text-sky-300">&quot;items&quot;</span>: [
                 </p>
-                <p className="ps-6">
+                <p className="ps-6">{'{'}</p>
+                <p className="ps-9">
+                  <span className="text-sky-300">&quot;description&quot;</span>: <span className="text-emerald-300">&quot;Plan Smart&quot;</span>,
+                </p>
+                <p className="ps-9">
                   <span className="text-sky-300">&quot;unit_price&quot;</span>: <span className="text-amber-300">265000</span>,
                 </p>
-                <p className="ps-6">
+                <p className="ps-9">
                   <span className="text-sky-300">&quot;tax_rate&quot;</span>: <span className="text-amber-300">19</span>
                 </p>
-                <p className="ps-3">]</p>
+                <p className="ps-6">{'}'}</p>
+                <p className="ps-3">],</p>
+                <p className="ps-3">
+                  <span className="text-sky-300">&quot;currency&quot;</span>: <span className="text-emerald-300">&quot;COP&quot;</span>
+                </p>
                 <p className="text-white/50">{'}'}</p>
-
-                <div className="mt-4 border-t border-white/10 pt-3">
-                  <p className="text-white/35">{'/// respuesta'}</p>
-                  <p>
-                    <span className="text-sky-300">&quot;status&quot;</span>: <span className="text-emerald-300">&quot;accepted&quot;</span>,
-                  </p>
-                  <p>
-                    <span className="text-sky-300">&quot;total&quot;</span>: <span className="text-amber-300">315350</span>,
-                  </p>
-                  <p className="truncate">
-                    <span className="text-sky-300">&quot;pdf_url&quot;</span>: <span className="text-emerald-300">&quot;.../FE-1042.pdf&quot;</span>
-                  </p>
-                </div>
-              </div>
-
-              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-white/10 bg-white/[0.03] px-4 py-3">
-                <span className="font-mono text-[10px] text-white/40">response · 142 ms</span>
-                <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-300">200 OK</span>
               </div>
             </div>
 
