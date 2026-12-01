@@ -23,7 +23,7 @@ const Download = () => {
             <p className="text-default-600 mt-2.5 text-lg lg:mt-5">Credenciales de prueba, documentos ilimitados y colección Postman. Sin tarjeta y sin riesgo fiscal.</p>
 
             <div className="relative z-40 mt-3.5 flex flex-col gap-4 lg:mt-8">
-              <Link href="/contact" className="group relative inline-flex overflow-hidden rounded-full bg-black px-3.5 text-white shadow-xl transition-all duration-300 hover:scale-95 lg:px-8.5">
+              <Link href="/contact" className="group relative inline-flex overflow-hidden rounded-full bg-brand-deep px-3.5 text-white shadow-xl transition-all duration-300 hover:scale-95 lg:px-8.5">
                 <span className="relative flex flex-col items-center transition-transform duration-300 group-hover:-translate-y-full">
                   <span className="flex h-14 items-center gap-3">
                     <Icon icon="tabler:rocket" className="size-5" />

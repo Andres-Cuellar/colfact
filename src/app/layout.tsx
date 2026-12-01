@@ -1,5 +1,5 @@
 import '@/assets/css/style.css'
-import favicon from '@/assets/images/favicon.ico'
+import favicon from '@/assets/images/favicon-conexusit.png'
 import AppProvidersWrapper from '@/components/wrappers/AppProvidersWrapper'
 import { DEFAULT_PAGE_TITLE } from '@/config/constants'
 import type { Metadata } from 'next'

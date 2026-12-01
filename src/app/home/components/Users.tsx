@@ -1,12 +1,10 @@
 import { Icon } from '@iconify/react'
 import Image, { StaticImageData } from 'next/image'
 
-import social01 from '@/assets/images/about/social-image-01.webp'
-import social02 from '@/assets/images/about/social-image-02.webp'
-import social03 from '@/assets/images/about/social-image-03.webp'
-import social04 from '@/assets/images/about/social-image-04.webp'
-import social05 from '@/assets/images/about/social-image-05.webp'
-import social06 from '@/assets/images/about/social-image-06.webp'
+import mascara01 from '@/assets/images/brand/mascara-01.png'
+import mascara02 from '@/assets/images/brand/mascara-02.png'
+import mascara03 from '@/assets/images/brand/mascara-03.png'
+import mascara04 from '@/assets/images/brand/mascara-04.png'
 import avatar01 from '@/assets/images/team/avatar-01.webp'
 import avatar02 from '@/assets/images/team/avatar-02.webp'
 import avatar03 from '@/assets/images/team/avatar-03.webp'
@@ -20,37 +18,37 @@ export type IntegrationCardType = {
 
 const integrationsData: IntegrationCardType[] = [
   {
-    image: social01,
+    image: mascara01,
     name: 'n8n',
     category: 'Automatización',
     description: 'Dispara una factura desde cualquier nodo HTTP y recibe el resultado en el mismo flujo.',
   },
   {
-    image: social02,
+    image: mascara02,
     name: 'Make',
     category: 'Automatización',
     description: 'Emite documentos desde un escenario y actualiza tu CRM con el webhook de respuesta.',
   },
   {
-    image: social03,
+    image: mascara03,
     name: 'Zapier',
     category: 'No-code',
     description: 'Conecta tu CRM con facturación electrónica sin escribir una línea de código.',
   },
   {
-    image: social04,
+    image: mascara04,
     name: 'GoHighLevel',
     category: 'CRM',
     description: 'Factura automáticamente cuando un deal pasa a "Ganado" en tu pipeline.',
   },
   {
-    image: social05,
+    image: mascara01,
     name: 'HubSpot',
     category: 'CRM',
     description: 'Sincroniza negocios y documentos fiscales desde un solo lugar.',
   },
   {
-    image: social06,
+    image: mascara02,
     name: 'Postman',
     category: 'Desarrollo',
     description: 'Prueba cada endpoint del sandbox con la colección lista para importar.',
@@ -88,7 +86,7 @@ const Users = () => {
       <div className="relative flex gap-7.5 overflow-hidden">
         <div className="animate-marquee flex gap-7.5 py-4 whitespace-nowrap">
           {integrationsData.map((item) => (
-            <div key={item.name} className="group relative flex h-75 w-95 flex-col justify-between overflow-hidden rounded-2xl p-7.5 md:h-128">
+            <div key={item.name} className="group relative flex h-75 w-95 flex-col justify-between overflow-hidden rounded-2xl bg-brand-deep p-7.5 md:h-128">
               <Image src={item.image} className="absolute inset-0 h-full w-full object-cover" alt={item.name} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
               <div className="relative z-10">
@@ -105,7 +103,7 @@ const Users = () => {
 
         <div className="animate-marquee flex gap-7.5 py-4 whitespace-nowrap">
           {integrationsData.map((item) => (
-            <div key={item.name} className="group relative flex h-75 w-95 flex-col justify-between overflow-hidden rounded-2xl p-7.5 md:h-128">
+            <div key={item.name} className="group relative flex h-75 w-95 flex-col justify-between overflow-hidden rounded-2xl bg-brand-deep p-7.5 md:h-128">
               <Image src={item.image} className="absolute inset-0 h-full w-full object-cover" alt={item.name} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
               <div className="relative z-10">

@@ -45,7 +45,7 @@ const SmartAssist = () => {
             </h3>
             <p className="text-default-500 mb-6 max-w-lg text-base leading-normal md:text-lg md:leading-relaxed">Inicio rápido en 5 minutos, ejemplos por lenguaje y una referencia generada desde OpenAPI. Todo lo que necesitas para emitir sin adivinar.</p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/docs" className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-black px-8.5 text-white shadow-xl transition-all duration-300 hover:scale-95">
+              <Link href="/docs" className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-brand-deep px-8.5 text-white shadow-xl transition-all duration-300 hover:scale-95">
                 <span className="relative inline-flex flex-col items-center transition-transform duration-300 group-hover:-translate-y-full">
                   <span className="flex h-14 items-center gap-3">
                     <span className="font-medium">Ver inicio rápido</span>

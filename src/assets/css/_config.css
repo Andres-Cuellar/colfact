@@ -4,24 +4,26 @@
     --font-body: "Google Sans Flex", sans-serif;
     --font-heading: "Stack Sans Headline", sans-serif;
 
-    --color-primary:#0022ff;
+    --color-primary:#2f71ff;
     --color-brand: #2f71ff;
     --color-brand-dark: #0b5ae0;
-    --color-brand-soft: #eaf1ff;
+    --color-brand-deep: #002880;
+    --color-brand-cyan: #1ae7e2;
+    --color-brand-soft: #eaf4ff;
     --color-navy-950: #040a1a;
-    --color-primary-1:#ff4c00;
-    --color-primary-2:#12a70a;
-    --color-primary-3:#0022ff;
-    --color-primary-4:#ff00a1;
-    --color-primary-5:#0059ff;
-    --color-primary-6:#9000ff;
-    --color-primary-7:#ff0000;
-    --color-primary-8:#0283a7;
+    --color-primary-1:#002880;
+    --color-primary-2:#0fa6a1;
+    --color-primary-3:#2f71ff;
+    --color-primary-4:#1ae7e2;
+    --color-primary-5:#0057d9;
+    --color-primary-6:#00b8b3;
+    --color-primary-7:#071b5c;
+    --color-primary-8:#5d8cff;
 
-    --color-secondary-1: #acffc5;
-    --color-secondary-2: #f3fe97;
+    --color-secondary-1: #c9fbff;
+    --color-secondary-2: #d9e8ff;
 
-    --color-body-bg: #f7f7f7;
+    --color-body-bg: #f6f9ff;
     --color-body-color: var(--color-default-600);
 
     --color-default-50: var(--color-zinc-50);

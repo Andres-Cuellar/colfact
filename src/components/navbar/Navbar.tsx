@@ -1,6 +1,6 @@
 'use client'
 
-import logo from '@/assets/images/logo.svg'
+import logo from '@/assets/images/logo-conexusit.png'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -131,7 +131,7 @@ const Navbar = () => {
           <div className="flex w-full items-center justify-between rounded-lg bg-white md:rounded-2xl lg:justify-center lg:bg-transparent">
             <div className="flex min-w-[175px] rounded-[20px] bg-white px-3 py-1.5 md:py-4 lg:p-4 lg:shadow-lg">
               <Link href="/" onClick={() => setCurrentHash('')}>
-                <Image src={logo} alt="" className="h-7.5 md:h-8" />
+                <Image src={logo} alt="Conexus-IT" className="h-7.5 w-auto md:h-8" priority />
               </Link>
             </div>
 

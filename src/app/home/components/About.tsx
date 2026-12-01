@@ -5,18 +5,10 @@ import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 import { Fragment } from 'react'
 
-import about01 from '@/assets/images/about/about-01.webp'
-import about02 from '@/assets/images/about/about-02.webp'
-import about03 from '@/assets/images/about/about-03.webp'
-import about04 from '@/assets/images/about/about-04.webp'
-import marquee01 from '@/assets/images/gallery/marquee-image-01.webp'
-import marquee02 from '@/assets/images/gallery/marquee-image-02.webp'
-import marquee03 from '@/assets/images/gallery/marquee-image-03.webp'
-import marquee04 from '@/assets/images/gallery/marquee-image-04.webp'
-import marquee05 from '@/assets/images/gallery/marquee-image-05.webp'
-import marquee06 from '@/assets/images/gallery/marquee-image-06.webp'
-import marquee07 from '@/assets/images/gallery/marquee-image-07.webp'
-import marquee08 from '@/assets/images/gallery/marquee-image-08.webp'
+import mascara01 from '@/assets/images/brand/mascara-01.png'
+import mascara02 from '@/assets/images/brand/mascara-02.png'
+import mascara03 from '@/assets/images/brand/mascara-03.png'
+import mascara04 from '@/assets/images/brand/mascara-04.png'
 import icon11 from '@/assets/images/icons/icon-11.svg'
 import icon12 from '@/assets/images/icons/icon-12.svg'
 import icon13 from '@/assets/images/icons/icon-13.svg'
@@ -43,23 +35,23 @@ export type MarqueeItem = {
 }
 
 const aboutImages: AboutImage[] = [
-  { image: about01, animationClass: 'animate-imageSwap' },
-  { image: about02, animationClass: 'animate-imageSwap2' },
-  { image: about03, animationClass: 'animate-imageSwap3' },
-  { image: about04, animationClass: 'animate-imageSwap4' },
+  { image: mascara01, animationClass: 'animate-imageSwap' },
+  { image: mascara02, animationClass: 'animate-imageSwap2' },
+  { image: mascara03, animationClass: 'animate-imageSwap3' },
+  { image: mascara04, animationClass: 'animate-imageSwap4' },
 ]
 
 const hashtags: string[] = ['#Agencias', '#Desarrolladores', '#SaaS', '#Automatización']
 
 const marqueeItems: MarqueeItem[] = [
-  { bgColorClass: 'bg-primary-8', icon: icon11, iconInvert: false, label: 'Factura automática', image: marquee01 },
-  { bgColorClass: 'bg-primary-1', icon: icon12, iconInvert: true, label: 'Webhook recibido', image: marquee02 },
-  { bgColorClass: 'bg-primary-2', icon: icon13, iconInvert: true, label: 'Sandbox aislado', image: marquee03 },
-  { bgColorClass: 'bg-primary-3', icon: icon14, iconInvert: true, label: 'Multi-cliente', image: marquee04 },
-  { bgColorClass: 'bg-primary-7', icon: icon15, iconInvert: true, label: 'Nota crédito', image: marquee05 },
-  { bgColorClass: 'bg-primary-6', icon: icon16, iconInvert: true, label: 'Nómina electrónica', image: marquee06 },
-  { bgColorClass: 'bg-primary-5', icon: icon17, iconInvert: true, label: 'Llaves de API', image: marquee07 },
-  { bgColorClass: 'bg-primary-4', icon: icon18, iconInvert: true, label: 'Soporte directo', image: marquee08 },
+  { bgColorClass: 'bg-primary-8', icon: icon11, iconInvert: false, label: 'Factura automática', image: mascara01 },
+  { bgColorClass: 'bg-primary-1', icon: icon12, iconInvert: true, label: 'Webhook recibido', image: mascara02 },
+  { bgColorClass: 'bg-primary-2', icon: icon13, iconInvert: true, label: 'Sandbox aislado', image: mascara03 },
+  { bgColorClass: 'bg-primary-3', icon: icon14, iconInvert: true, label: 'Multi-cliente', image: mascara04 },
+  { bgColorClass: 'bg-primary-7', icon: icon15, iconInvert: true, label: 'Nota crédito', image: mascara01 },
+  { bgColorClass: 'bg-primary-6', icon: icon16, iconInvert: true, label: 'Nómina electrónica', image: mascara02 },
+  { bgColorClass: 'bg-primary-5', icon: icon17, iconInvert: true, label: 'Llaves de API', image: mascara03 },
+  { bgColorClass: 'bg-primary-4', icon: icon18, iconInvert: true, label: 'Soporte directo', image: mascara04 },
 ]
 
 const invoices = [
@@ -111,7 +103,7 @@ const About = () => {
                       </div>
                       <span className="text-default-800 text-center text-sm font-medium md:text-base">{item.label}</span>
                     </div>
-                    <Image src={item.image} className="size-32.5 rounded-3xl object-cover shadow-lg md:size-37.5" alt="" />
+                    <Image src={item.image} className="size-32.5 object-contain drop-shadow-xl md:size-37.5" alt="" />
                   </Fragment>
                 ))}
               </div>
@@ -125,7 +117,7 @@ const About = () => {
                       </div>
                       <span className="text-default-800 text-center text-sm font-medium md:text-base">{item.label}</span>
                     </div>
-                    <Image src={item.image} className="size-32.5 rounded-3xl object-cover shadow-lg md:size-37.5" alt="" />
+                    <Image src={item.image} className="size-32.5 object-contain drop-shadow-xl md:size-37.5" alt="" />
                   </Fragment>
                 ))}
               </div>
@@ -143,7 +135,7 @@ const About = () => {
                       </div>
                       <span className="text-default-800 text-center text-sm font-medium md:text-base">{item.label}</span>
                     </div>
-                    <Image src={item.image} className="size-32.5 rounded-3xl object-cover shadow-lg md:size-37.5" alt="" />
+                    <Image src={item.image} className="size-32.5 object-contain drop-shadow-xl md:size-37.5" alt="" />
                   </Fragment>
                 ))}
               </div>
@@ -157,7 +149,7 @@ const About = () => {
                       </div>
                       <span className="text-default-800 text-center text-sm font-medium md:text-base">{item.label}</span>
                     </div>
-                    <Image src={item.image} className="size-32.5 rounded-3xl object-cover shadow-lg md:size-37.5" alt="" />
+                    <Image src={item.image} className="size-32.5 object-contain drop-shadow-xl md:size-37.5" alt="" />
                   </Fragment>
                 ))}
               </div>
@@ -226,7 +218,7 @@ const About = () => {
           <p className="text-default-700 mb-2.5 w-xs text-base leading-normal md:w-xl md:text-lg">Emite, consulta y anula documentos desde tu stack actual. Sin reescribir tu operación ni contratar un equipo fiscal.</p>
 
           <div className="flex w-full flex-col justify-center gap-5 md:flex-row">
-            <Link href="/contact" className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-black px-8.5 text-white shadow-xl! transition-all duration-300 hover:scale-95">
+            <Link href="/contact" className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-brand-deep px-8.5 text-white shadow-xl! transition-all duration-300 hover:scale-95">
               <div className="relative inline-flex flex-col items-center transition-transform duration-300 group-hover:-translate-y-full">
                 <div className="flex h-14 items-center gap-3">
                   <Icon icon="tabler:rocket" className="size-5" />

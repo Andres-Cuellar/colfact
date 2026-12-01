@@ -264,7 +264,7 @@ const Features = () => {
 
           <div className="lg:col-span-2">
             <div className="relative overflow-hidden rounded-2xl bg-black p-3.5 md:p-5 lg:p-10" style={{ backgroundImage: `url(${featureBg2.src})` }}>
-              <div className="absolute inset-0 bg-black/40"></div>
+              <div className="absolute inset-0 bg-brand-deep/50"></div>
               <div className="relative z-10 grid grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-10">
                 <div className="flex h-full flex-col justify-between">
                   <div className="lg:max-w-md">
@@ -311,14 +311,14 @@ const Features = () => {
           </div>
 
           <div className="relative overflow-hidden rounded-3xl p-3.5 md:p-5 lg:p-10" style={{ backgroundImage: `url(${featureBg3.src})` }}>
-            <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-black/80"></div>
+            <div className="absolute inset-0 bg-gradient-to-b from-brand-deep/30 via-brand-deep/60 to-brand-deep/90"></div>
             <div className="relative z-10">
               <div className="mb-6 max-w-2xl md:mb-12.5">
                 <h3 className="mb-2.5 text-xl leading-tight font-semibold text-white md:text-2xl">Panel para agencias</h3>
                 <p className="text-base leading-relaxed text-default-300 md:w-sm md:text-lg">Una vista clara de tu operación que muestra qué mejoró y qué necesita ajustarse.</p>
               </div>
 
-              <div className="mx-auto max-w-5xl rounded-3xl bg-black/85 p-7.5 backdrop-blur-xl">
+              <div className="mx-auto max-w-5xl rounded-3xl bg-brand-deep/90 p-7.5 backdrop-blur-xl">
                 <h4 className="text-center text-base font-semibold text-white md:text-lg">Tu operación en un vistazo</h4>
 
                 <div className="mt-7.5 grid grid-cols-2 gap-7.5 text-center md:grid-cols-3">
@@ -339,7 +339,7 @@ const Features = () => {
 
               <div className="mt-7.5 grid grid-cols-2 gap-2 md:gap-7.5">
                 {agencyStats.map((stat, idx) => (
-                  <div key={idx} className="rounded-2xl border border-white/10 bg-black/40 p-5 backdrop-blur-xl">
+                  <div key={idx} className="rounded-2xl border border-white/10 bg-brand-deep/50 p-5 backdrop-blur-xl">
                     <div className="items-start gap-6 md:flex md:justify-between">
                       <div>
                         <p className="text-lg leading-snug text-white">{stat.title}</p>
@@ -362,7 +362,7 @@ const Features = () => {
               </div>
 
               <div className="relative mt-6 flex justify-center lg:mt-14">
-                <div className="w-full max-w-md rotate-0 rounded-2xl border border-white/10 bg-black/50 p-5 font-mono text-[11px] leading-relaxed text-slate-300 backdrop-blur-xl md:text-xs">
+                <div className="w-full max-w-md rotate-0 rounded-2xl border border-white/10 bg-brand-deep/60 p-5 font-mono text-[11px] leading-relaxed text-slate-300 backdrop-blur-xl md:text-xs">
                   <div className="flex items-center justify-between border-b border-white/10 pb-3">
                     <span className="text-slate-500">sandbox.conexusit.com</span>
                     <span className="inline-flex items-center gap-1.5 text-emerald-300">

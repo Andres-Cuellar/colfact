@@ -1,10 +1,10 @@
 import { Icon } from '@iconify/react'
 import Image, { StaticImageData } from 'next/image'
 
-import stepImage01 from '@/assets/images/gallery/step-image-01.webp'
-import stepImage02 from '@/assets/images/gallery/step-image-02.webp'
-import stepImage03 from '@/assets/images/gallery/step-image-03.webp'
-import stepImage04 from '@/assets/images/gallery/step-image-04.webp'
+import stepImage01 from '@/assets/images/brand/mascara-01.png'
+import stepImage02 from '@/assets/images/brand/mascara-02.png'
+import stepImage03 from '@/assets/images/brand/mascara-03.png'
+import stepImage04 from '@/assets/images/brand/mascara-04.png'
 import vector10 from '@/assets/images/icons/vector-10.png'
 
 export type UsecaseTabType = {
@@ -111,8 +111,8 @@ const Work = () => {
         <div className="relative mx-auto mt-8 max-w-5xl">
           {usecaseTabsData.map((tab) => (
             <div key={tab.targetId} id={tab.targetId.substring(1)} role="tabpanel" aria-labelledby={tab.id} className={`transition-all duration-300 ${tab.isActive ? '' : 'hidden'}`}>
-              <div className="shadow-default-200/50 relative overflow-hidden rounded-2xl shadow-2xl">
-                <Image src={tab.image} className="h-92 w-full object-cover lg:h-138" alt={tab.alt} />
+              <div className="shadow-default-200/50 relative overflow-hidden rounded-2xl bg-brand-deep shadow-2xl">
+                <Image src={tab.image} className="h-92 w-full object-cover object-center lg:h-138" alt={tab.alt} />
                 <div className="bg-default-900/60 absolute right-2 bottom-2 w-70 rounded-3xl border border-white/10 p-3.5 text-left backdrop-blur-md md:right-4 md:bottom-4 md:w-100 md:p-5 lg:right-8 lg:bottom-8 lg:p-7.5">
                   <p className="text-default-300 mb-7.5 text-sm font-medium tracking-normal md:text-lg">{tab.description}</p>
                   <div className="flex items-center justify-between">

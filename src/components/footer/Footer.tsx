@@ -1,4 +1,4 @@
-import logo from '@/assets/images/logo.svg'
+import logo from '@/assets/images/logo-conexusit.png'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -41,7 +41,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 justify-between gap-7.5 md:grid-cols-4 md:gap-12.5 lg:gap-32">
           <div className="lg:col-span-2">
             <Link href="/" className="mb-10 inline-block">
-              <Image src={logo} alt="Conexus-IT Logo" height={44} className="h-11" />
+              <Image src={logo} alt="Conexus-IT Logo" height={44} className="h-11 w-auto" />
             </Link>
 
             <div className="lg:max-w-md">
