@@ -36,7 +36,7 @@ const SmartAssist = () => {
     <section className="scroll-mt-24 pb-25 lg:scroll-mt-28 lg:pb-50" id="smart-assist">
       <div className="container">
         <div className="mb-20 grid grid-cols-1 items-center gap-10 md:grid-cols-2 lg:gap-14">
-          <div>
+          <div className="lg:sticky lg:top-1/2 lg:-translate-y-1/2">
             <span className="border-default-200 text-default-800 mb-2.5 inline-block rounded-full border bg-white px-5 py-1.5 text-sm font-medium">Documentación</span>
             <h3 className="text-default-900 mb-2.5 text-3xl leading-tight font-medium tracking-tight md:text-4xl lg:text-5xl">
               Documentación que{' '}
