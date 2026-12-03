@@ -1,5 +1,7 @@
+'use client'
+
 import { Icon } from '@iconify/react'
-import { Fragment } from 'react'
+import { Fragment, useState } from 'react'
 
 import vector10 from '@/assets/images/icons/vector-10.png'
 
@@ -84,6 +86,8 @@ const usecaseTabsData: UsecaseTabType[] = [
 const hashtagsData: string[] = ['#n8n', '#Make', '#Zapier', '#GoHighLevel', '#HubSpot', '#Node.js']
 
 const Work = () => {
+  const [activeTab, setActiveTab] = useState('tabs-1')
+
   return (
     <section className="relative scroll-mt-24 lg:scroll-mt-28" id="usecase">
       <div
@@ -108,12 +112,16 @@ const Work = () => {
             <button
               key={tab.id}
               type="button"
-              className={`hs-tab-active:border-default-800 hs-tab-active:bg-default-100 hs-tab-active:text-default-900 bg-default-100 border-default-200 text-default-500 hover:bg-default-100 inline-flex items-center gap-x-2.5 rounded-xl border px-5 py-2.5 text-base font-medium transition-all md:text-lg ${tab.isActive ? 'active' : ''}`}
+              onClick={() => setActiveTab(tab.targetId.substring(1))}
+              className={`inline-flex items-center gap-x-2.5 rounded-xl border px-5 py-2.5 text-base font-medium transition-all md:text-lg ${
+                activeTab === tab.targetId.substring(1)
+                  ? 'border-default-800 bg-default-100 text-default-900'
+                  : 'border-default-200 bg-default-100 text-default-500 hover:bg-default-100'
+              }`}
               id={tab.id}
-              data-hs-tab={tab.targetId}
               aria-controls={tab.targetId.substring(1)}
               role="tab"
-              aria-selected={tab.isActive ? 'true' : undefined}
+              aria-selected={activeTab === tab.targetId.substring(1)}
             >
               <Icon icon={tab.icon} />
               {tab.label}
@@ -123,7 +131,7 @@ const Work = () => {
 
         <div className="relative mx-auto mt-8 max-w-5xl">
           {usecaseTabsData.map((tab) => (
-            <div key={tab.targetId} id={tab.targetId.substring(1)} role="tabpanel" aria-labelledby={tab.id} className={`transition-all duration-300 ${tab.isActive ? '' : 'hidden'}`}>
+            <div key={tab.targetId} id={tab.targetId.substring(1)} role="tabpanel" aria-labelledby={tab.id} className={`transition-all duration-300 ${activeTab === tab.targetId.substring(1) ? '' : 'hidden'}`}>
               <div className="relative overflow-hidden rounded-2xl bg-brand-deep shadow-2xl shadow-default-200/50">
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_35%,rgba(26,231,226,0.16),transparent_70%)]"></div>
                 <div

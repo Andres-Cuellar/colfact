@@ -10,24 +10,32 @@ const docsFeatures = [
     bgClass: 'bg-primary-3',
     title: 'Inicio rápido',
     description: 'Tres pasos para emitir tu primera factura de prueba.',
+    href: '/docs#inicio-rapido',
+    download: false,
   },
   {
     icon: 'lucide:file-code',
     bgClass: 'bg-primary-7',
     title: 'Referencia OpenAPI',
     description: 'Especificación descargable y ejemplos por lenguaje.',
+    href: '/docs#referencia',
+    download: false,
   },
   {
     icon: 'lucide:webhook',
     bgClass: 'bg-primary-6',
     title: 'Webhooks documentados',
     description: 'Payloads y firmas para integrar en minutos.',
+    href: '/docs#webhooks',
+    download: false,
   },
   {
     icon: 'lucide:brand-postman',
     bgClass: 'bg-primary-2',
     title: 'Colección Postman',
     description: 'Importa y prueba cada endpoint sin configurar nada.',
+    href: '/postman/conexusit-sandbox.postman_collection.json',
+    download: true,
   },
 ]
 
@@ -87,7 +95,12 @@ const SmartAssist = () => {
 
         <div className="grid grid-cols-2 gap-2.5 md:gap-7.5 lg:grid-cols-4">
           {docsFeatures.map((feature) => (
-            <div key={feature.title} className="group flex flex-col justify-end gap-y-6.5 rounded-2xl bg-white p-3.5 md:gap-y-10 md:p-5 lg:gap-y-17.5 lg:p-7.5">
+            <a
+              key={feature.title}
+              href={feature.href}
+              download={feature.download}
+              className="group flex flex-col justify-end gap-y-6.5 rounded-2xl bg-white p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg md:gap-y-10 md:p-5 lg:gap-y-17.5 lg:p-7.5"
+            >
               <div className={`flex size-12.5 items-center justify-center rounded-full ${feature.bgClass}`}>
                 <Icon icon={feature.icon} className="text-xl text-white" />
               </div>
@@ -95,7 +108,7 @@ const SmartAssist = () => {
                 <h4 className="text-default-900 mb-2.5 text-xl font-medium md:text-2xl">{feature.title}</h4>
                 <p className="text-default-700 text-sm leading-normal md:text-lg">{feature.description}</p>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>
