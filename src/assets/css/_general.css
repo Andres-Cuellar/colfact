@@ -55,11 +55,11 @@ textarea {
 /* Normal direction */
 @keyframes infinite-scroll {
     from {
-        transform: trandefaultX(0);
+        transform: translateX(0);
     }
 
     to {
-        transform: trandefaultX(-100%);
+        transform: translateX(-100%);
     }
 }
 
@@ -71,11 +71,11 @@ textarea {
 /* Inverse direction */
 @keyframes infinite-scroll-inverse {
     from {
-        transform: trandefaultX(-100%);
+        transform: translateX(-100%);
     }
 
     to {
-        transform: trandefaultX(0);
+        transform: translateX(0);
     }
 }
 

@@ -11,23 +11,23 @@ type ContactFaqType = {
 const contactFaqData: ContactFaqType[] = [
   {
     question: '¿Cómo recibo mis credenciales?',
-    answer: 'Revisamos tu solicitud y enviamos las credenciales de sandbox por correo en un día hábil.',
+    answer: 'Solicita el sandbox en doc.conexusit.com/sandbox, confirma tu correo adjuntando el RUT y soporte de Colfact te entrega los GUID, el hash de seguridad y los datos de configuración del ambiente Demo.',
   },
   {
-    question: '¿La API emite facturas reales en el sandbox?',
-    answer: 'No. El sandbox está aislado y no genera documentos fiscales reales. Puedes probar todos los escenarios.',
+    question: '¿La API emite facturas reales en el ambiente Demo?',
+    answer: 'El ambiente Demo envía los documentos al ambiente de habilitación de la DIAN: las validaciones son reales, pero los documentos no tienen validez fiscal.',
   },
   {
-    question: '¿Qué necesito para integrar mi CRM?',
-    answer: 'Una API key y un disparador: un webhook o un nodo HTTP en n8n, Make o Zapier.',
+    question: '¿Qué necesito para integrar mi ERP o POS?',
+    answer: 'Credenciales Demo, una resolución de numeración y llamadas HTTPS al Web Service. Puedes usar cURL, C#, Python, PHP o la colección oficial de Postman.',
   },
   {
-    question: '¿Puedo gestionar varios clientes?',
-    answer: 'Sí. Cada empresa puede tener sus propias llaves de API y credenciales dentro del mismo entorno.',
+    question: '¿Cuándo está disponible el ambiente Demo?',
+    answer: 'Todos los días de 6:00 a. m. a 10:00 p. m. (hora de Colombia). Después del encendido diario puede tardar hasta 20 minutos en estar operativo.',
   },
   {
-    question: '¿El sandbox tiene costo?',
-    answer: 'No. El acceso al sandbox y los documentos de prueba son gratuitos. Solo pagas cuando pasas a producción.',
+    question: '¿Qué pasa cuando un documento queda en PROCE?',
+    answer: 'La DIAN aún no ha respondido. No reenvíes el documento: Colfact reintenta automáticamente. Consulta con intervalos crecientes hasta obtener OK o ERROR.',
   },
 ]
 
@@ -52,7 +52,7 @@ const ContactFaq = () => {
             const isOpen = activeId === idx
             return (
               <div key={idx} className={`hs-accordion hs-accordion-active:shadow-md rounded-2xl border border-zinc-100 bg-white shadow-sm transition-all duration-300 ${isOpen ? 'active' : ''}`}>
-                <button type="button" onClick={() => toggleAccordion(idx)} className="hs-accordion-toggle hs-accordion-active:text-default-950 text-default-900 inline-flex w-full items-center justify-between p-3.5 text-start font-bold transition hover:text-zinc-500 lg:p-5">
+                <button type="button" onClick={() => toggleAccordion(idx)} aria-expanded={isOpen} className="hs-accordion-toggle hs-accordion-active:text-default-950 text-default-900 inline-flex w-full items-center justify-between p-3.5 text-start font-bold transition hover:text-zinc-500 lg:p-5">
                   <h3 className="text-base font-medium md:text-xl">{faq.question}</h3>
                   <div className="hs-accordion-active:rotate-45 bg-default-200 relative flex size-6.5 shrink-0 items-center justify-center rounded-full transition-transform duration-300 md:size-8.5">
                     <Icon icon="lucide:plus" className="text-default-800 size-3 md:size-5" />

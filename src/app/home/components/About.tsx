@@ -41,25 +41,25 @@ const aboutImages: AboutImage[] = [
   { image: mascara04, animationClass: 'animate-imageSwap4' },
 ]
 
-const hashtags: string[] = ['#Agencias', '#Desarrolladores', '#SaaS', '#Automatización']
+const hashtags: string[] = ['#ERP', '#POS', '#Backend', '#NoCode', '#n8n', '#Make', '#Zapier', '#Claude', '#Codex']
 
 const marqueeItems: MarqueeItem[] = [
-  { bgColorClass: 'bg-primary-8', icon: icon11, iconInvert: false, label: 'Factura automática', image: mascara01 },
-  { bgColorClass: 'bg-primary-1', icon: icon12, iconInvert: true, label: 'Webhook recibido', image: mascara02 },
-  { bgColorClass: 'bg-primary-2', icon: icon13, iconInvert: true, label: 'Sandbox aislado', image: mascara03 },
-  { bgColorClass: 'bg-primary-3', icon: icon14, iconInvert: true, label: 'Multi-cliente', image: mascara04 },
-  { bgColorClass: 'bg-primary-7', icon: icon15, iconInvert: true, label: 'Nota crédito', image: mascara01 },
-  { bgColorClass: 'bg-primary-6', icon: icon16, iconInvert: true, label: 'Nómina electrónica', image: mascara02 },
-  { bgColorClass: 'bg-primary-5', icon: icon17, iconInvert: true, label: 'Llaves de API', image: mascara03 },
-  { bgColorClass: 'bg-primary-4', icon: icon18, iconInvert: true, label: 'Soporte directo', image: mascara04 },
+  { bgColorClass: 'bg-primary-8', icon: icon11, iconInvert: false, label: 'Factura electrónica', image: mascara01 },
+  { bgColorClass: 'bg-primary-1', icon: icon12, iconInvert: true, label: 'Nota crédito', image: mascara02 },
+  { bgColorClass: 'bg-primary-2', icon: icon13, iconInvert: true, label: 'Nota débito', image: mascara03 },
+  { bgColorClass: 'bg-primary-3', icon: icon14, iconInvert: true, label: 'Nómina electrónica', image: mascara04 },
+  { bgColorClass: 'bg-primary-7', icon: icon15, iconInvert: true, label: 'Documento soporte', image: mascara01 },
+  { bgColorClass: 'bg-primary-6', icon: icon16, iconInvert: true, label: 'Documentos POS', image: mascara02 },
+  { bgColorClass: 'bg-primary-5', icon: icon17, iconInvert: true, label: 'Recepción RADIAN', image: mascara03 },
+  { bgColorClass: 'bg-primary-4', icon: icon18, iconInvert: true, label: 'Eventos DIAN', image: mascara04 },
 ]
 
 const invoices = [
-  { number: 'FE-1042', client: 'Acme Colombia', status: 'Aceptada', chip: 'bg-emerald-100 text-emerald-700' },
-  { number: 'FE-1041', client: 'Norte Digital', status: 'Aceptada', chip: 'bg-emerald-100 text-emerald-700' },
-  { number: 'FE-1040', client: 'Studio Sur', status: 'Enviada', chip: 'bg-sky-100 text-sky-700' },
-  { number: 'FE-1039', client: 'Grupo Andino', status: 'Aceptada', chip: 'bg-emerald-100 text-emerald-700' },
-  { number: 'FE-1038', client: 'Marca Viva', status: 'Pendiente', chip: 'bg-amber-100 text-amber-700' },
+  { number: 'SETT0000005', client: 'Acme Colombia', status: 'Aceptada', chip: 'bg-emerald-100 text-emerald-700' },
+  { number: 'SETT0000004', client: 'Norte Digital', status: 'Aceptada', chip: 'bg-emerald-100 text-emerald-700' },
+  { number: 'SETT0000003', client: 'Studio Sur', status: 'En proceso', chip: 'bg-sky-100 text-sky-700' },
+  { number: 'SETT0000002', client: 'Grupo Andino', status: 'Aceptada', chip: 'bg-emerald-100 text-emerald-700' },
+  { number: 'SETT0000001', client: 'Marca Viva', status: 'Rechazada', chip: 'bg-amber-100 text-amber-700' },
 ]
 
 const About = () => {
@@ -68,16 +68,16 @@ const About = () => {
       <div className="container">
         <div className="md:mb-15">
           <h2 className="mx-auto mb-10 max-w-5xl text-center text-3xl leading-tight font-medium tracking-tight text-black md:text-5xl">
-            Conecta facturación electrónica a tu{' '}
+            Conecta la facturación electrónica de Colfact a tu{' '}
             <span className="relative inline-flex h-6.5 w-12.5 overflow-hidden rounded-full align-middle md:h-11 md:w-22.5">
               {aboutImages.map((img, idx) => (
                 <Image key={idx} src={img.image} className={`absolute inset-0 h-full w-full object-cover ${img.animationClass}`} alt="" />
               ))}
             </span>{' '}
-            stack con una API que habla el idioma de tu CRM, tus automatizaciones y tu backend.
+            stack con un Web Service que se integra con tu ERP, tu POS y tu backend.
           </h2>
 
-          <p className="text-default-500 mb-3.5 text-base font-medium md:text-xl lg:text-2xl">Usado por agencias y equipos que automatizan su facturación.</p>
+          <p className="text-default-500 mb-3.5 text-base font-medium md:text-xl lg:text-2xl">Documentos electrónicos ante la DIAN para ERP, POS y software a medida.</p>
 
           <div className="flex flex-wrap justify-center gap-3.5">
             {hashtags.map((tag, idx) => (
@@ -167,21 +167,21 @@ const About = () => {
               </div>
 
               <div className="flex-1 px-3 md:px-5">
-                <p className="text-[7px] font-medium tracking-wider text-default-400 uppercase md:text-[10px]">Conexus-IT</p>
+                <p className="text-[7px] font-medium tracking-wider text-default-400 uppercase md:text-[10px]">Colfact API</p>
                 <p className="text-sm font-semibold text-default-900 md:text-xl">Facturación</p>
 
                 <div className="mt-2 rounded-2xl bg-default-900 p-2.5 text-white md:mt-4 md:p-4">
-                  <p className="text-[7px] text-white/50 md:text-[10px]">Emitidas este mes</p>
-                  <p className="text-lg leading-tight font-semibold md:text-3xl">1.284</p>
+                  <p className="text-[7px] text-white/50 md:text-[10px]">Ambiente Demo</p>
+                  <p className="text-lg leading-tight font-semibold md:text-3xl">SETT0000005</p>
                   <div className="mt-1 flex items-center gap-1.5 md:mt-2">
-                    <span className="rounded-full bg-emerald-400/15 px-1.5 py-0.5 text-[6px] text-emerald-300 md:text-[9px]">DIAN OK</span>
-                    <span className="text-[6px] text-white/40 md:text-[9px]">99.9% aceptadas</span>
+                    <span className="rounded-full bg-emerald-400/15 px-1.5 py-0.5 text-[6px] text-emerald-300 md:text-[9px]">CodResp OK</span>
+                    <span className="text-[6px] text-white/40 md:text-[9px]">Aceptada por la DIAN</span>
                   </div>
                 </div>
 
                 <div className="mt-3 flex items-center justify-between md:mt-5">
-                  <p className="text-[8px] font-semibold text-default-900 md:text-[11px]">Últimas facturas</p>
-                  <span className="text-[7px] text-primary md:text-[10px]">Ver todas</span>
+                  <p className="text-[8px] font-semibold text-default-900 md:text-[11px]">Estado de documentos</p>
+                  <span className="text-[7px] text-primary md:text-[10px]">Consulta</span>
                 </div>
 
                 <div className="mt-1.5 space-y-1 md:mt-2 md:space-y-2">
@@ -211,7 +211,7 @@ const About = () => {
           <div className="border-default-200 flex items-center gap-2 rounded-full border bg-white px-2.5 py-2 md:px-5">
             <Icon icon="tabler:clock-hour-4" className="text-primary-1 size-3.5" />
             <p className="text-default-500 text-sm font-medium">
-              <span className="font-medium text-black">Sandbox en 1 día hábil</span> (con revisión manual)
+              <span className="font-medium text-black">Ambiente Demo</span> sin validez fiscal · 6:00 a.m.–10:00 p.m.
             </p>
           </div>
 

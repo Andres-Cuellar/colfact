@@ -20,6 +20,13 @@ export type UsecaseTabType = {
   description: string
   statValue: string
   statLabel: string
+  preview: {
+    title: string
+    badge: string
+    label: string
+    value: string
+    chips: string[]
+  }
   isActive?: boolean
 }
 
@@ -27,63 +34,91 @@ const usecaseTabsData: UsecaseTabType[] = [
   {
     id: 'tabs-item-1',
     targetId: '#tabs-1',
-    label: 'CRM → Factura',
-    icon: 'lucide:database',
+    label: 'Factura electrónica',
+    icon: 'lucide:file-invoice',
     nodes: [
-      { icon: 'lucide:user-check', title: 'Deal ganado', subtitle: 'Tu CRM' },
-      { icon: 'lucide:webhook', title: 'Webhook', subtitle: 'deal.won' },
-      { icon: 'tabler:file-invoice', title: 'Factura', subtitle: 'FE-1042 · DIAN' },
+      { icon: 'lucide:file-text', title: 'Tu ERP o POS', subtitle: 'Documento JSON' },
+      { icon: 'lucide:send', title: 'SetDocument', subtitle: 'POST Service.svc' },
+      { icon: 'lucide:landmark', title: 'DIAN', subtitle: 'Consulta de estado' },
     ],
-    description: 'El lead pasa a "Ganado" en tu CRM y recibe su factura por correo o SMS al instante.',
-    statValue: '1 POST',
-    statLabel: 'para emitir la factura',
+    description: 'Reporta la factura con SetDocument y consulta su estado con GetTransaccionbyIdentificacion: PROCE mientras la DIAN responde, OK si fue aceptada o ERROR con el motivo en Detalles.',
+    statValue: '2 pasos',
+    statLabel: 'reportar y consultar',
+    preview: {
+      title: 'SETT0000001',
+      badge: 'CodResp OK',
+      label: 'Total',
+      value: '$11.900',
+      chips: ['PDFBase64', 'XML', 'CUFE'],
+    },
     isActive: true,
   },
   {
     id: 'tabs-item-2',
     targetId: '#tabs-2',
-    label: 'Pago → DIAN',
-    icon: 'lucide:credit-card',
+    label: 'POS y tirilla',
+    icon: 'lucide:store',
     nodes: [
-      { icon: 'lucide:credit-card', title: 'Pago confirmado', subtitle: 'Stripe' },
-      { icon: 'lucide:webhook', title: 'invoice.paid', subtitle: 'Evento' },
-      { icon: 'lucide:landmark', title: 'DIAN', subtitle: 'Aceptada' },
+      { icon: 'lucide:store', title: 'Venta POS', subtitle: 'Punto de venta' },
+      { icon: 'lucide:printer', title: 'SetDocumentTir', subtitle: 'PDFBase64' },
+      { icon: 'lucide:landmark', title: 'DIAN', subtitle: 'Proceso asíncrono' },
     ],
-    description: 'Al confirmarse el cobro en Stripe o tu pasarela, el webhook dispara la emisión fiscal sin intervención humana.',
-    statValue: '100%',
-    statLabel: 'emisión automática',
+    description: 'SetDocumentTir reporta el documento igual que SetDocument y devuelve en la misma respuesta la tirilla en PDFBase64 para entregarla al cliente sin esperar a la DIAN.',
+    statValue: '1 llamada',
+    statLabel: 'tirilla incluida',
+    preview: {
+      title: 'SetDocumentTir',
+      badge: 'PDFBase64',
+      label: 'Tirilla POS',
+      value: 'Incluida',
+      chips: ['Base64', 'PDF', 'Tirilla'],
+    },
   },
   {
     id: 'tabs-item-3',
     targetId: '#tabs-3',
-    label: 'Agencias',
-    icon: 'lucide:building-2',
+    label: 'Notas crédito',
+    icon: 'lucide:file-minus',
     nodes: [
-      { icon: 'lucide:building', title: 'Cliente A', subtitle: 'API key' },
-      { icon: 'lucide:building', title: 'Cliente B', subtitle: 'API key' },
-      { icon: 'lucide:layout-dashboard', title: 'Un panel', subtitle: 'Todas las empresas' },
+      { icon: 'lucide:file-invoice', title: 'Factura emitida', subtitle: 'FAC' },
+      { icon: 'lucide:file-minus', title: 'Nota crédito', subtitle: 'Con referencia' },
+      { icon: 'lucide:refresh-cw', title: 'Sin referencia', subtitle: 'Operación 22 / 32' },
     ],
-    description: 'Gestiona 10 o 50 clientes con llaves de API separadas, cuotas y estados por empresa.',
-    statValue: '50+',
-    statLabel: 'clientes por panel',
+    description: 'Anula total o parcialmente una factura con nota crédito. Si la factura ya tiene aceptación expresa o tácita ante la DIAN, emite la nota sin referencia con código de operación 22 (crédito) o 32 (débito).',
+    statValue: '22 / 32',
+    statLabel: 'operación sin referencia',
+    preview: {
+      title: 'Nota crédito',
+      badge: 'Operación 22',
+      label: 'Referencia',
+      value: 'Sin referencia',
+      chips: ['NCR', 'CUDE', 'DIAN'],
+    },
   },
   {
     id: 'tabs-item-4',
     targetId: '#tabs-4',
-    label: 'Webhooks',
-    icon: 'lucide:webhook',
+    label: 'Recepción RADIAN',
+    icon: 'lucide:inbox',
     nodes: [
-      { icon: 'lucide:send', title: 'Evento', subtitle: 'invoice.accepted' },
-      { icon: 'lucide:shield-check', title: 'Firma', subtitle: 'X-Signature' },
-      { icon: 'lucide:refresh-cw', title: 'Tu CRM', subtitle: 'Actualizado' },
+      { icon: 'lucide:inbox', title: 'Proveedor', subtitle: 'Factura a crédito' },
+      { icon: 'lucide:mail', title: 'Recepción', subtitle: 'recepcion@colfact.co' },
+      { icon: 'lucide:landmark', title: 'RADIAN', subtitle: 'Eventos 030–033' },
     ],
-    description: 'Recibe invoice.accepted o invoice.rejected al instante y actualiza tu CRM sin polling.',
-    statValue: '< 1 s',
-    statLabel: 'de latencia',
+    description: 'Recibe facturas a crédito de proveedores y registra los eventos RADIAN: acuse de recibo (030), recibo del bien o servicio (032), aceptación expresa (033) o reclamo (031).',
+    statValue: '030–033',
+    statLabel: 'eventos RADIAN',
+    preview: {
+      title: 'Eventos RADIAN',
+      badge: '030–033',
+      label: 'Documentos',
+      value: 'Facturas a crédito',
+      chips: ['030', '032', '033'],
+    },
   },
 ]
 
-const hashtagsData: string[] = ['#n8n', '#Make', '#Zapier', '#GoHighLevel', '#HubSpot', '#Node.js']
+const stackItems: string[] = ['n8n', 'Make', 'Zapier', 'Claude', 'Codex', 'Postman', 'Swagger', 'cURL', 'C#', 'Python', 'PHP']
 
 const Work = () => {
   const [activeTab, setActiveTab] = useState('tabs-1')
@@ -102,9 +137,9 @@ const Work = () => {
         <span className="border-default-200 text-default-800 mb-3.5 inline-block rounded-full border bg-white px-5 py-1.5 text-sm font-medium">Casos de uso reales</span>
 
         <h2 className="text-default-900 mb-8 text-2xl leading-[1.1] font-medium tracking-normal md:mb-12.5 md:text-4xl lg:text-5xl">
-          Flujos que resuelven{' '}
+          Flujos reales,
           <br className="hidden md:block" />
-          dolores reales
+          documentados paso a paso
         </h2>
 
         <nav className="mb-7.5 flex flex-wrap justify-center gap-2.5 md:gap-5" aria-label="Tabs" role="tablist">
@@ -142,48 +177,56 @@ const Work = () => {
                   }}
                 ></div>
 
-                <div className="relative z-10 flex h-120 flex-col items-center justify-start gap-2 px-4 pt-6 pb-44 md:h-138 md:flex-row md:items-start md:justify-center md:gap-4 md:px-10 md:pt-16 md:pb-0">
-                  {tab.nodes.map((node, idx) => (
-                    <Fragment key={node.title}>
-                      <div className="flex w-full max-w-70 items-center gap-3 rounded-xl border border-white/20 bg-white/10 p-2.5 text-left backdrop-blur-md md:w-auto md:min-w-52 md:flex-col md:items-start md:gap-3 md:p-4">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-cyan/15 text-brand-cyan md:size-10">
-                          <Icon icon={node.icon} className="size-4.5" />
-                        </span>
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-white md:text-base">{node.title}</p>
-                          <p className="truncate font-mono text-[10px] text-slate-400 md:text-xs">{node.subtitle}</p>
+                <div className="relative z-10 flex flex-col gap-6 p-4 md:gap-8 md:p-8 lg:p-10">
+                  <div className="flex flex-col items-center justify-center gap-2.5 md:flex-row md:items-stretch md:gap-3 lg:gap-4">
+                    {tab.nodes.map((node, idx) => (
+                      <Fragment key={node.title}>
+                        <div className="flex w-full max-w-72 items-center gap-3 rounded-xl border border-white/20 bg-white/10 p-3 text-left backdrop-blur-md md:w-52 md:flex-col md:items-start md:gap-3 md:p-4 lg:w-56">
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-cyan/15 text-brand-cyan md:size-10">
+                            <Icon icon={node.icon} className="size-4.5" />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-medium text-white md:text-base">{node.title}</p>
+                            <p className="truncate font-mono text-[10px] text-slate-400 md:text-xs">{node.subtitle}</p>
+                          </div>
                         </div>
+
+                        {idx < tab.nodes.length - 1 && (
+                          <span className="flex shrink-0 items-center justify-center self-center text-brand-cyan/70">
+                            <Icon icon="tabler:arrow-down" className="size-4 md:hidden" />
+                            <Icon icon="tabler:arrow-narrow-right" className="hidden size-5 md:block" />
+                          </span>
+                        )}
+                      </Fragment>
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3 text-left md:grid-cols-5 md:gap-4 lg:gap-5">
+                    <div className="flex flex-col justify-between gap-5 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md md:col-span-2 md:p-5">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="truncate font-mono text-xs text-white/80">{tab.preview.title}</span>
+                        <span className="shrink-0 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300">{tab.preview.badge}</span>
                       </div>
+                      <div>
+                        <p className="text-[11px] text-slate-400">{tab.preview.label}</p>
+                        <p className="mt-0.5 text-xl leading-tight font-semibold text-white lg:text-2xl">{tab.preview.value}</p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">
+                        {tab.preview.chips.map((chip) => (
+                          <span key={chip} className="rounded bg-white/10 px-1.5 py-0.5">
+                            {chip}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
 
-                      {idx < tab.nodes.length - 1 && (
-                        <span className="shrink-0 text-brand-cyan/70">
-                          <Icon icon="tabler:arrow-down" className="size-4 md:hidden" />
-                          <Icon icon="tabler:arrow-narrow-right" className="hidden size-5 md:block" />
-                        </span>
-                      )}
-                    </Fragment>
-                  ))}
-                </div>
-
-                <div className="absolute bottom-8 left-8 z-10 hidden w-64 rounded-2xl border border-white/15 bg-white/10 p-4 text-left backdrop-blur-md md:block">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-white/80">FE-1042</span>
-                    <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300">Aceptada</span>
-                  </div>
-                  <p className="mt-3 text-[10px] text-slate-400">Total</p>
-                  <p className="text-xl font-semibold text-white">$315.350</p>
-                  <div className="mt-3 flex items-center gap-1.5 text-[9px] text-slate-400">
-                    <span className="rounded bg-white/10 px-1.5 py-0.5">PDF</span>
-                    <span className="rounded bg-white/10 px-1.5 py-0.5">XML</span>
-                    <span className="ml-auto font-mono text-emerald-300">200 OK</span>
-                  </div>
-                </div>
-
-                <div className="absolute right-2 bottom-2 z-20 w-70 rounded-3xl border border-white/10 bg-navy-950/80 p-3.5 text-left backdrop-blur-md md:right-4 md:bottom-4 md:w-100 md:p-5 lg:right-8 lg:bottom-8 lg:p-7.5">
-                  <p className="text-default-300 mb-7.5 text-sm font-medium tracking-normal md:text-lg">{tab.description}</p>
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-2xl leading-none font-bold text-white md:text-4xl">{tab.statValue}</h3>
-                    <p className="text-default-400 text-sm font-medium tracking-tighter">{tab.statLabel}</p>
+                    <div className="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-navy-950/80 p-4 backdrop-blur-md md:col-span-3 md:p-5 lg:p-6">
+                      <p className="text-sm leading-relaxed font-medium text-default-300 md:text-base lg:text-lg">{tab.description}</p>
+                      <div className="flex items-end justify-between gap-4">
+                        <h3 className="text-2xl leading-none font-bold text-white md:text-3xl lg:text-4xl">{tab.statValue}</h3>
+                        <p className="text-default-400 text-xs font-medium md:text-sm">{tab.statLabel}</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -192,11 +235,11 @@ const Work = () => {
         </div>
 
         <div className="mt-6 md:mt-12.5">
-          <p className="text-default-800 mb-2.5 text-sm font-medium">Compatible con tu stack actual</p>
+          <p className="text-default-800 mb-2.5 text-sm font-medium">Automatización, asistentes de IA, ejemplos oficiales y herramientas documentadas</p>
           <div className="flex flex-wrap justify-center gap-2.5 md:gap-6.5">
-            {hashtagsData.map((tag, idx) => (
+            {stackItems.map((item, idx) => (
               <span key={idx} className="text-default-900 text-sm font-medium transition-colors">
-                {tag}
+                {item}
               </span>
             ))}
           </div>

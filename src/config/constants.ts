@@ -1,1 +1,6 @@
-export const DEFAULT_PAGE_TITLE = 'Conexus-IT API — Facturación electrónica para tu CRM'
+export const DOCS_URL = 'https://doc.conexusit.com/'
+export const SWAGGER_DEMO_URL = 'https://micro.conexusit.com/corp/demo/api/swagger/index.html'
+export const DEMO_SERVICE_URL = 'https://micro.conexusit.com/corp/demo/api/Service.svc'
+export const POSTMAN_COLLECTION_URL = 'https://doc.conexusit.com/postman/colfact-api.postman_collection.json'
+export const SANDBOX_FORM_URL = 'https://doc.conexusit.com/sandbox'
+export const DEFAULT_PAGE_TITLE = 'Colfact API'

@@ -20,16 +20,36 @@ const stackSansHeadline = Stack_Sans_Headline({
   display: 'swap',
 })
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.conexusit.com'
+const SITE_DESCRIPTION = 'Web Service de facturación electrónica de Colfact (Conexus IT): emite factura electrónica, notas crédito y débito, nómina, documento soporte y equivalentes POS ante la DIAN desde tu ERP, POS o backend.'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     template: `%s | ${DEFAULT_PAGE_TITLE}`,
-    default: DEFAULT_PAGE_TITLE,
+    default: `${DEFAULT_PAGE_TITLE} — Facturación electrónica DIAN`,
   },
   icons: { icon: favicon.src },
-  description: 'API REST y webhooks de facturación electrónica para agencias y desarrolladores. Emite facturas DIAN desde tu CRM o automatización en minutos, no en meses.',
-  keywords: ['API facturación electrónica', 'facturación electrónica DIAN', 'API facturas Colombia', 'webhooks facturación', 'integrar facturación CRM', 'n8n facturación', 'Make facturación', 'GoHighLevel facturación', 'sandbox facturación', 'Conexus-IT'],
+  description: SITE_DESCRIPTION,
+  keywords: ['facturación electrónica DIAN', 'Web Service facturación electrónica', 'Colfact API', 'SetDocument', 'Conexus IT', 'nota crédito electrónica', 'nómina electrónica', 'documento soporte electrónico', 'documentos equivalentes POS', 'RADIAN', 'ambiente Demo facturación electrónica', 'facturación electrónica n8n', 'facturación electrónica Make', 'facturación electrónica Zapier', 'facturación electrónica Claude', 'facturación electrónica Codex', 'integrar facturación electrónica con IA'],
   authors: [{ name: 'Conexus-IT' }],
-  robots: 'index, follow',
+  creator: 'Conexus-IT',
+  publisher: 'Conexus-IT',
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: 'website',
+    locale: 'es_CO',
+    siteName: 'Conexus-IT',
+    title: `${DEFAULT_PAGE_TITLE} — Facturación electrónica DIAN`,
+    description: SITE_DESCRIPTION,
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Colfact API — Facturación electrónica DIAN' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${DEFAULT_PAGE_TITLE} — Facturación electrónica DIAN`,
+    description: SITE_DESCRIPTION,
+    images: ['/og-image.png'],
+  },
 }
 
 type RootLayoutProps = {

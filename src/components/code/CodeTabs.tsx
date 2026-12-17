@@ -79,10 +79,12 @@ export const CodeTabs = ({ tabs, title = 'Ejemplo de integración', download, cl
             {download && (
               <a
                 href={download.href}
-                download
+                download={download.href.startsWith('http') ? undefined : true}
+                target={download.href.startsWith('http') ? '_blank' : undefined}
+                rel={download.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 transition-colors hover:border-white/20 hover:text-white"
               >
-                <Icon icon="tabler:download" className="size-3.5" />
+                <Icon icon={download.href.startsWith('http') ? 'tabler:external-link' : 'tabler:download'} className="size-3.5" />
                 <span className="hidden sm:inline">{download.label}</span>
               </a>
             )}

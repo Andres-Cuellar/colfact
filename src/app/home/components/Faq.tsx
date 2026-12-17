@@ -13,28 +13,43 @@ type AccordionItemType = {
 const faqItemsData: AccordionItemType[] = [
   {
     id: 'hs-collapse-one',
-    question: '¿Cómo solicito acceso al sandbox?',
-    answer: 'Escríbenos desde la página de contacto con tu nombre, email corporativo y el CRM o stack que usas. Revisamos el caso y enviamos las credenciales de prueba en un día hábil.',
+    question: '¿Cómo obtengo las credenciales del ambiente Demo?',
+    answer: 'Solicita el sandbox en doc.conexusit.com/sandbox, confirma tu correo adjuntando el RUT y soporte de Colfact te entrega GuidEmpresa, GuidOrigen, GuidSistemaIntegrado, HashSeguridad y los datos de numeración.',
   },
   {
     id: 'hs-collapse-two',
-    question: '¿El sandbox emite facturas reales?',
-    answer: 'No. El entorno de sandbox está aislado de producción y no genera documentos fiscales reales. Puedes probar todos los escenarios sin riesgo.',
+    question: '¿SetDocument OK significa que la DIAN aceptó el documento?',
+    answer: 'No. OK en SetDocument solo indica que Colfact recibió el documento. La aceptación se confirma con las consultas de trazabilidad: PROCE mientras la DIAN responde, OK si la acepta o ERROR con el motivo en Detalles.',
   },
   {
     id: 'hs-collapse-three',
-    question: '¿Qué necesito para integrar mi CRM?',
-    answer: 'Una API key y un disparador: un webhook o un nodo HTTP en n8n, Make o Zapier. Para integraciones propias puedes usar la API REST desde tu backend.',
+    question: '¿Cuándo está disponible el ambiente Demo?',
+    answer: 'Todos los días de 6:00 a. m. a 10:00 p. m. (hora de Colombia). Después del encendido puede tardar hasta 20 minutos en estar operativo. Envía los documentos al ambiente de habilitación de la DIAN: las validaciones son reales, pero sin validez fiscal.',
   },
   {
     id: 'hs-collapse-four',
-    question: '¿Cómo funcionan los webhooks?',
-    answer: 'Registras una URL y recibes eventos como invoice.issued, invoice.accepted o invoice.rejected en tiempo real, firmados para que puedas verificar su origen.',
+    question: '¿Qué necesito para emitir mi primera factura?',
+    answer: 'Credenciales Demo, una resolución de numeración (puedes consultarla con ConsultarResolucionList) y enviar el JSON de tu documento con SetDocument usando la fecha y hora actuales de Colombia (UTC-5).',
   },
   {
     id: 'hs-collapse-five',
-    question: '¿Puedo gestionar varios clientes?',
-    answer: 'Sí. Cada empresa puede tener sus propias llaves de API y credenciales, lo que permite administrar 10 o 50 clientes desde un solo entorno.',
+    question: '¿Cómo anulo una factura?',
+    answer: 'Con una nota crédito que referencie la factura. Si la factura ya tiene aceptación expresa o tácita registrada ante la DIAN, emite una nota crédito sin referencia con código de operación 22.',
+  },
+  {
+    id: 'hs-collapse-six',
+    question: '¿Qué hago si un documento queda en PROCE?',
+    answer: 'No lo reenvíes: puede generar un rechazo por número ya transmitido. Colfact reintenta automáticamente ante la DIAN; consulta con intervalos crecientes y, si sigue en PROCE después de 30 minutos, escribe a soporte.',
+  },
+  {
+    id: 'hs-collapse-seven',
+    question: '¿Puedo integrar sin escribir código?',
+    answer: 'Sí. Cualquier herramienta con HTTP Request (n8n, Make o Zapier) puede enviar el JSON de SetDocument por HTTPS y consultar el estado con GetTransaccion o GetTransaccionbyIdentificacion. La colección oficial de Postman trae 20 ejemplos listos para copiar.',
+  },
+  {
+    id: 'hs-collapse-eight',
+    question: '¿Puedo usar Claude, Codex o ChatGPT para hacer la integración?',
+    answer: 'Sí. La documentación expone llms.txt y una versión en Markdown por página; la guía “Usar con asistentes de IA” incluye un prompt listo para copiar y reglas para que el asistente no invente campos ni pida credenciales.',
   },
 ]
 
@@ -81,7 +96,7 @@ const Faq = () => {
                 const isOpen = activeId === item.id
                 return (
                   <div key={item.id} className={`rounded-2xl border border-zinc-100 bg-white shadow-sm ${isOpen ? 'shadow-md' : ''} transition-all duration-300`}>
-                    <button onClick={() => toggleAccordion(item.id)} className={`inline-flex w-full items-center justify-between p-3.5 text-start font-bold transition hover:text-zinc-500 lg:p-5 ${isOpen ? 'text-default-950' : 'text-default-900'}`} aria-controls={item.id}>
+                    <button onClick={() => toggleAccordion(item.id)} className={`inline-flex w-full items-center justify-between p-3.5 text-start font-bold transition hover:text-zinc-500 lg:p-5 ${isOpen ? 'text-default-950' : 'text-default-900'}`} aria-controls={item.id} aria-expanded={isOpen}>
                       <h3 className="text-base font-medium md:text-xl">{item.question}</h3>
                       <div className={`bg-default-200 relative flex size-6.5 shrink-0 items-center justify-center rounded-full transition-transform duration-300 md:size-8.5 ${isOpen ? 'rotate-45' : 'rotate-0'}`}>
                         <Icon icon="lucide:plus" className="text-default-800 size-3 md:size-5" />

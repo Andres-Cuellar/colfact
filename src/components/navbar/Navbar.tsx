@@ -19,15 +19,6 @@ const navItems: NavItem[] = [
   { label: 'Documentación', href: '/docs' },
 ]
 
-const dropdownItems: NavItem[] = [
-  { label: 'Inicio', href: '/home' },
-  { label: 'Documentación', href: '/docs' },
-  { label: 'Contacto', href: '/contact' },
-  { label: 'Precios', href: 'https://www.conexusit.com/facturacion-electronica-precios/' },
-  { label: 'Nosotros', href: 'https://www.conexusit.com/por-que-conexus-it/' },
-  { label: 'Privacidad', href: 'https://www.conexusit.com/politicas-de-privacidad-y-seguridad/' },
-]
-
 const Navbar = () => {
   const pathname = usePathname()
   const [currentHash, setCurrentHash] = useState('')
@@ -131,7 +122,7 @@ const Navbar = () => {
           <div className="flex w-full items-center justify-between rounded-lg bg-white md:rounded-2xl lg:justify-center lg:bg-transparent">
             <div className="flex min-w-[175px] rounded-[20px] bg-white px-3 py-1.5 md:py-4 lg:p-4 lg:shadow-lg">
               <Link href="/" onClick={() => setCurrentHash('')}>
-                <Image src={logo} alt="Conexus-IT" className="h-7.5 w-auto md:h-8" priority />
+                <Image src={logo} alt="Conexus-IT" className="h-7.5 w-auto md:h-8" preload />
               </Link>
             </div>
 
@@ -142,61 +133,31 @@ const Navbar = () => {
                 <ul id="navbar" className="flex items-center">
                   {navItems.map((item, index) => {
                     const isActive = checkActive(item.href)
+                    const isExternal = item.href.startsWith('http')
+                    const className = `flex items-center justify-center rounded-2xl px-7 py-4 text-sm font-medium transition-all ${isActive ? 'bg-default-200 text-default-800' : 'text-default-700 hover:bg-default-200 hover:text-default-800'}`
+
                     return (
                       <li key={index}>
-                        <Link
-                          href={item.href}
-                          onClick={() => {
-                            const hash = item.href.split('#')[1]
-                            setCurrentHash(hash ? `#${hash}` : '')
-                          }}
-                          className={`flex items-center justify-center rounded-2xl px-7 py-4 text-sm font-medium transition-all ${isActive ? 'bg-default-200 text-default-800' : 'text-default-700 hover:bg-default-200 hover:text-default-800'}`}
-                        >
-                          {item.label}
-                        </Link>
+                        {isExternal ? (
+                          <a href={item.href} target="_blank" rel="noopener noreferrer" className={className}>
+                            {item.label}
+                          </a>
+                        ) : (
+                          <Link
+                            href={item.href}
+                            onClick={() => {
+                              const hash = item.href.split('#')[1]
+                              setCurrentHash(hash ? `#${hash}` : '')
+                            }}
+                            className={className}
+                          >
+                            {item.label}
+                          </Link>
+                        )}
                       </li>
                     )
                   })}
 
-                  <li className="hs-dropdown relative inline-flex [--trigger:hover]">
-                    <button
-                      id="hs-dropdown-hover-event"
-                      type="button"
-                      className="hs-dropdown-toggle hover:bg-default-200 hover:text-default-800 flex items-center justify-center gap-1 rounded-2xl px-7 py-4 text-sm transition-all focus:outline-hidden disabled:pointer-events-none disabled:opacity-50"
-                      aria-haspopup="menu"
-                      aria-expanded="false"
-                      aria-label="Dropdown"
-                    >
-                      Pages
-                      <Icon icon="lucide:chevron-down" className="size-4" />
-                    </button>
-
-                    <div
-                      className="hs-dropdown-menu duration hs-dropdown-open:opacity-100 mt-2 hidden min-w-44 rounded-xl bg-white opacity-0 transition-[opacity,margin] before:absolute before:inset-s-0 before:-top-4 before:h-4 before:w-full after:absolute after:inset-s-0 after:-bottom-4 after:h-4 after:w-full"
-                      role="menu"
-                      aria-orientation="vertical"
-                      aria-labelledby="hs-dropdown-hover-event"
-                    >
-                      <div className="space-y-0.5 p-2.5">
-                        {dropdownItems.map((item, index) => {
-                          const isActive = checkActive(item.href)
-                          return (
-                            <Link
-                              key={index}
-                              href={item.href}
-                              onClick={() => {
-                                const hash = item.href.split('#')[1]
-                                setCurrentHash(hash ? `#${hash}` : '')
-                              }}
-                              className={`flex items-center gap-x-3.5 rounded-lg px-2.5 py-1.5 text-sm transition-all ${isActive ? 'bg-default-200 text-default-800 font-medium' : 'text-default-600 hover:text-default-800 hover:bg-default-200'}`}
-                            >
-                              {item.label}
-                            </Link>
-                          )
-                        })}
-                      </div>
-                    </div>
-                  </li>
                 </ul>
               </div>
             </div>
@@ -230,6 +191,7 @@ const Navbar = () => {
                   aria-haspopup="dialog"
                   aria-expanded="false"
                   aria-controls="mobile-menu"
+                  aria-label="Abrir menú"
                   data-hs-overlay="#mobile-menu"
                   className="bg-default-200 flex size-8.75 items-center justify-center overflow-hidden rounded-lg transition-all duration-300 md:h-12.5 md:w-12.5 md:rounded-2xl"
                 >
@@ -249,44 +211,29 @@ const Navbar = () => {
         aria-labelledby="mobile-menu-label"
       >
         <div className="flex max-h-50 flex-col overflow-y-auto p-3">
-          {navItems.map((item, index) => (
-            <Link
-              key={index}
-              href={item.href}
-              onClick={() => {
-                const hash = item.href.split('#')[1]
-                setCurrentHash(hash ? `#${hash}` : '')
-                closeMenu()
-              }}
-              className="group text-default-600 hover:text-primary flex items-center p-1.5 text-base font-medium transition-all"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item, index) => {
+            const isExternal = item.href.startsWith('http')
+            const className = 'group text-default-600 hover:text-primary flex items-center p-1.5 text-base font-medium transition-all'
 
-          <div className="hs-accordion">
-            <button type="button" className="hs-accordion-toggle group text-default-600 hover:text-primary flex items-center p-1.5 text-base font-medium transition-all" aria-haspopup="menu" aria-expanded="false" aria-label="Dropdown">
-              Pages
-              <Icon icon="tabler:chevron-down" className="ms-4" />
-            </button>
-
-            <div className="hs-accordion-content hidden w-full overflow-hidden ps-5 pb-4 transition-[height]">
-              {dropdownItems.map((item, index) => (
-                <Link
-                  key={index}
-                  href={item.href}
-                  onClick={() => {
-                    const hash = item.href.split('#')[1]
-                    setCurrentHash(hash ? `#${hash}` : '')
-                    closeMenu()
-                  }}
-                  className="text-default-600 hover:text-default-800 hover:bg-default-200 flex items-center gap-x-3.5 rounded-lg px-2.5 py-1.5 text-base focus:outline-hidden"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
+            return isExternal ? (
+              <a key={index} href={item.href} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className={className}>
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={index}
+                href={item.href}
+                onClick={() => {
+                  const hash = item.href.split('#')[1]
+                  setCurrentHash(hash ? `#${hash}` : '')
+                  closeMenu()
+                }}
+                className={className}
+              >
+                {item.label}
+              </Link>
+            )
+          })}
         </div>
       </div>
     </header>
