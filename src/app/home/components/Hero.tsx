@@ -29,30 +29,18 @@ const Hero = () => {
           </p>
 
           <div className="flex items-center justify-center gap-2 md:gap-5">
-            <Link href="/contact" className="group relative overflow-hidden rounded-full bg-white px-3.5 py-3 text-sm font-medium text-black transition-all duration-300 hover:scale-95 md:px-8.5 md:py-4 md:text-lg">
-              <span className="relative block overflow-hidden">
-                <span className="block transition-transform duration-300 group-hover:-translate-y-full">Solicitar sandbox</span>
-                <span className="absolute top-full left-0 block transition-transform duration-300 group-hover:-translate-y-full">Solicitar sandbox</span>
-              </span>
+            <Link href="/contact" className="inline-flex items-center rounded-full bg-white px-3.5 py-3 text-sm font-medium text-black transition-all duration-300 hover:scale-95 md:px-8.5 md:py-4 md:text-lg">
+              Solicitar sandbox
             </Link>
 
             <a
               href="https://www.conexusit.com/facturacion-electronica-precios/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative overflow-hidden rounded-full border border-white/20 bg-white/5 px-3.5 py-3 text-sm text-white backdrop-blur-md transition-all duration-300 hover:scale-95 hover:bg-white/10 md:px-8.5 md:py-4 md:text-lg"
+              className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/5 px-3.5 py-3 text-sm text-white backdrop-blur-md transition-all duration-300 hover:scale-95 hover:bg-white/10 md:px-8.5 md:py-4 md:text-lg"
             >
-              <div className="relative flex items-center gap-3 overflow-hidden">
-                <div className="flex items-center gap-3 transition-transform duration-300 group-hover:-translate-y-full">
-                  <Icon icon="tabler:arrow-up-right" className="size-4 text-white md:size-6" />
-                  <span className="font-medium">Ver planes</span>
-                </div>
-
-                <div className="absolute top-full left-0 flex items-center gap-3 transition-transform duration-300 group-hover:-translate-y-full">
-                  <Icon icon="tabler:arrow-up-right" className="size-4 text-white md:size-6" />
-                  <span className="font-medium">Ver planes</span>
-                </div>
-              </div>
+              <Icon icon="tabler:arrow-up-right" className="size-4 text-white md:size-6" />
+              <span className="font-medium">Ver planes</span>
             </a>
           </div>
 

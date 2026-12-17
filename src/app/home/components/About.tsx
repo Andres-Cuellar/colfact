@@ -218,30 +218,14 @@ const About = () => {
           <p className="text-default-700 mb-2.5 w-xs text-base leading-normal md:w-xl md:text-lg">Emite, consulta y anula documentos desde tu stack actual. Sin reescribir tu operación ni contratar un equipo fiscal.</p>
 
           <div className="flex w-full flex-col justify-center gap-5 md:flex-row">
-            <Link href="/contact" className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-brand-deep px-8.5 text-white shadow-xl! transition-all duration-300 hover:scale-95">
-              <div className="relative inline-flex flex-col items-center transition-transform duration-300 group-hover:-translate-y-full">
-                <div className="flex h-14 items-center gap-3">
-                  <Icon icon="tabler:rocket" className="size-5" />
-                  <span className="font-normal">Solicitar sandbox</span>
-                </div>
-                <div className="absolute top-full flex h-14 items-center gap-3">
-                  <Icon icon="tabler:rocket" className="size-5" />
-                  <span className="font-normal">Solicitar sandbox</span>
-                </div>
-              </div>
+            <Link href="/contact" className="inline-flex h-14 items-center justify-center gap-3 rounded-full bg-brand-deep px-8.5 text-white shadow-xl! transition-all duration-300 hover:scale-95">
+              <Icon icon="tabler:rocket" className="size-5" />
+              <span className="font-normal">Solicitar sandbox</span>
             </Link>
 
-            <Link href="https://www.conexusit.com/facturacion-electronica-precios/" target="_blank" rel="noopener noreferrer" className="group bg-default-200 relative inline-flex items-center justify-center overflow-hidden rounded-full px-8.5 text-black transition-all duration-300 hover:scale-95">
-              <div className="relative flex flex-col items-center transition-transform duration-300 group-hover:-translate-y-full">
-                <div className="flex h-14 items-center gap-2.5">
-                  <Icon icon="tabler:receipt" className="size-5" />
-                  <span className="font-normal">Ver planes</span>
-                </div>
-                <div className="absolute top-full flex h-14 items-center gap-2.5">
-                  <Icon icon="tabler:receipt" className="size-5" />
-                  <span className="font-normal">Ver planes</span>
-                </div>
-              </div>
+            <Link href="https://www.conexusit.com/facturacion-electronica-precios/" target="_blank" rel="noopener noreferrer" className="bg-default-200 inline-flex h-14 items-center justify-center gap-2.5 rounded-full px-8.5 text-black transition-all duration-300 hover:scale-95">
+              <Icon icon="tabler:receipt" className="size-5" />
+              <span className="font-normal">Ver planes</span>
             </Link>
           </div>
         </div>

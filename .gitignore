@@ -1,9 +1,23 @@
-.next
+# dependencies
 node_modules
-.DS_Store
-*.tsbuildinfo
-.next
-
-.env*.local
 docs-preview/node_modules
+
+# Next.js / build artifacts
+.next
+*.tsbuildinfo
 docs-preview/.docusaurus
+
+# local environment files
+.env
+.env*.local
+!.env.example
+
+# Vercel local project metadata
+.vercel
+
+# OS files
+.DS_Store
+
+# Nota: docs-preview/build SÍ se versiona a propósito.
+# La ruta /docs de la app Next lo sirve en producción (Vercel no compila
+# docs-preview durante el build del proyecto principal).

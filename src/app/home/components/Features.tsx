@@ -272,11 +272,8 @@ const Features = () => {
                     <p className="mb-5 text-base leading-relaxed text-default-400 md:mb-7.5 md:text-lg">
                       Si tu herramienta hace un HTTP Request o entiende un JSON, puede facturar. Consume el Web Service con cURL, C#, Python o PHP, desde n8n, Make o Zapier, o genera la integración con tu asistente de IA.
                     </p>
-                    <Link href="/contact" className="group relative inline-flex overflow-hidden rounded-full bg-white px-3.5 py-3 text-sm font-medium text-black transition-all duration-300 hover:scale-95 md:px-8.5 md:py-3 md:text-lg">
-                      <span className="relative block overflow-hidden">
-                        <span className="block transition-transform duration-300 group-hover:-translate-y-full">Solicitar sandbox</span>
-                        <span className="absolute top-full left-0 block transition-transform duration-300 group-hover:-translate-y-full">Solicitar sandbox</span>
-                      </span>
+                    <Link href="/contact" className="inline-flex items-center rounded-full bg-white px-3.5 py-3 text-sm font-medium text-black transition-all duration-300 hover:scale-95 md:px-8.5 md:py-3 md:text-lg">
+                      Solicitar sandbox
                     </Link>
                   </div>
                   <p className="mt-5 text-sm text-default-500 md:mt-14">

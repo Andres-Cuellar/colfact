@@ -1,8 +1,9 @@
 import { CodeBlock } from '@/components/code/CodeBlock'
 import { CodeTabs } from '@/components/code/CodeTabs'
 import { setDocumentResponse, setDocumentSamples } from '@/config/apiExamples'
-import { DOCS_URL, POSTMAN_COLLECTION_URL, SWAGGER_DEMO_URL } from '@/config/constants'
+import { POSTMAN_COLLECTION_URL, SWAGGER_DEMO_URL } from '@/config/constants'
 import { Icon } from '@iconify/react'
+import Link from 'next/link'
 import AiPromptCard from './AiPromptCard'
 
 const docsFeatures = [
@@ -11,21 +12,21 @@ const docsFeatures = [
     bgClass: 'bg-primary-3',
     title: 'Primeros pasos',
     description: 'De las credenciales Demo a tu primera factura aceptada por la DIAN en ~30 minutos.',
-    href: `${DOCS_URL}primeros-pasos`,
+    href: '/docs/primeros-pasos',
   },
   {
     icon: 'lucide:file-code',
     bgClass: 'bg-primary-7',
     title: 'SetDocument',
     description: 'Estructura de factura, notas, nómina, documento soporte y documentos equivalentes.',
-    href: `${DOCS_URL}metodos/set-document`,
+    href: '/docs/metodos/set-document',
   },
   {
     icon: 'lucide:list-checks',
     bgClass: 'bg-primary-6',
     title: 'Consultas de trazabilidad',
     description: 'GetTransaccion y variantes: interpreta CodResp, Proceso y descarga PDF y XML.',
-    href: `${DOCS_URL}consultas/trazabilidad/get-transaccion`,
+    href: '/docs/consultas/trazabilidad/get-transaccion',
   },
   {
     icon: 'lucide:brand-postman',
@@ -52,21 +53,12 @@ const SmartAssist = () => {
               Primeros pasos en ~30 minutos, ejemplos en cURL, C#, Python y PHP, Swagger del ambiente Demo, errores de la DIAN y la colección oficial de Postman.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <a
-                href={`${DOCS_URL}primeros-pasos`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-brand-deep px-8.5 text-white shadow-xl transition-all duration-300 hover:scale-95"
+              <Link
+                href="/docs/primeros-pasos"
+                className="group inline-flex h-14 items-center justify-center gap-3 rounded-full bg-brand-deep px-8.5 text-white shadow-xl transition-all duration-300 hover:scale-95"
               >
-                <span className="relative inline-flex flex-col items-center transition-transform duration-300 group-hover:-translate-y-full">
-                  <span className="flex h-14 items-center gap-3">
-                    <span className="font-medium whitespace-nowrap">Ver primeros pasos</span>
-                  </span>
-                  <span className="absolute top-full flex h-14 items-center gap-3">
-                    <span className="font-medium whitespace-nowrap">Ver primeros pasos</span>
-                  </span>
-                </span>
-              </a>
+                <span className="font-medium whitespace-nowrap">Ver primeros pasos</span>
+              </Link>
               <a
                 href={SWAGGER_DEMO_URL}
                 target="_blank"
@@ -103,8 +95,8 @@ const SmartAssist = () => {
             <a
               key={feature.title}
               href={feature.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={feature.href.startsWith('http') ? '_blank' : undefined}
+              rel={feature.href.startsWith('http') ? 'noopener noreferrer' : undefined}
               className="group flex flex-col justify-end gap-y-6.5 rounded-2xl bg-white p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg md:gap-y-10 md:p-5 lg:gap-y-17.5 lg:p-7.5"
             >
               <div className={`flex size-12.5 items-center justify-center rounded-full ${feature.bgClass}`}>

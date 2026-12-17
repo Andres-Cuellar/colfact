@@ -1,9 +1,9 @@
 'use client'
 
 import { quickStartSteps } from '@/config/apiExamples'
-import { DOCS_URL } from '@/config/constants'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
+import Link from 'next/link'
 
 import cloud01 from '@/assets/images/locations/cloud-01.webp'
 import cloud06 from '@/assets/images/locations/cloud-06.webp'
@@ -49,10 +49,10 @@ const Stats = () => {
         </div>
 
         <div className="text-center">
-          <a href={`${DOCS_URL}primeros-pasos`} target="_blank" rel="noopener noreferrer" className="text-brand-dark inline-flex items-center gap-1.5 text-sm font-semibold hover:underline md:text-base">
+          <Link href="/docs/primeros-pasos" className="text-brand-dark inline-flex items-center gap-1.5 text-sm font-semibold hover:underline md:text-base">
             Ver primeros pasos en la documentación
             <Icon icon="tabler:arrow-right" className="size-4" />
-          </a>
+          </Link>
         </div>
 
         <div className="relative mx-auto mt-10 flex h-100 flex-col items-center justify-start md:mt-14 md:h-138">

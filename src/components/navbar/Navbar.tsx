@@ -10,13 +10,14 @@ import { useEffect, useState } from 'react'
 export type NavItem = {
   label: string
   href: string
+  newTab?: boolean
 }
 
 const navItems: NavItem[] = [
   { label: 'Producto', href: '/home#features' },
   { label: 'Casos de uso', href: '/home#usecase' },
   { label: 'Integraciones', href: '/home#integraciones' },
-  { label: 'Documentación', href: '/docs' },
+  { label: 'Documentación', href: '/docs', newTab: true },
 ]
 
 const Navbar = () => {
@@ -133,12 +134,12 @@ const Navbar = () => {
                 <ul id="navbar" className="flex items-center">
                   {navItems.map((item, index) => {
                     const isActive = checkActive(item.href)
-                    const isExternal = item.href.startsWith('http')
+                    const openInNewTab = item.href.startsWith('http') || item.newTab
                     const className = `flex items-center justify-center rounded-2xl px-7 py-4 text-sm font-medium transition-all ${isActive ? 'bg-default-200 text-default-800' : 'text-default-700 hover:bg-default-200 hover:text-default-800'}`
 
                     return (
                       <li key={index}>
-                        {isExternal ? (
+                        {openInNewTab ? (
                           <a href={item.href} target="_blank" rel="noopener noreferrer" className={className}>
                             {item.label}
                           </a>
@@ -212,10 +213,10 @@ const Navbar = () => {
       >
         <div className="flex max-h-50 flex-col overflow-y-auto p-3">
           {navItems.map((item, index) => {
-            const isExternal = item.href.startsWith('http')
+            const openInNewTab = item.href.startsWith('http') || item.newTab
             const className = 'group text-default-600 hover:text-primary flex items-center p-1.5 text-base font-medium transition-all'
 
-            return isExternal ? (
+            return openInNewTab ? (
               <a key={index} href={item.href} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className={className}>
                 {item.label}
               </a>

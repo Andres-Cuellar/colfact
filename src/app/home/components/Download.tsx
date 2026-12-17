@@ -1,4 +1,3 @@
-import { DOCS_URL } from '@/config/constants'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -24,36 +23,15 @@ const Download = () => {
             <p className="text-default-600 mt-2.5 text-lg lg:mt-5">Solicita tus credenciales Demo, prueba los cuatro casos de validación y revisa el Swagger antes de pasar a producción. Los documentos no tienen validez fiscal.</p>
 
             <div className="relative z-40 mt-3.5 flex flex-col gap-4 lg:mt-8">
-              <Link href="/contact" className="group relative inline-flex overflow-hidden rounded-full bg-brand-deep px-3.5 text-white shadow-xl transition-all duration-300 hover:scale-95 lg:px-8.5">
-                <span className="relative flex flex-col items-center transition-transform duration-300 group-hover:-translate-y-full">
-                  <span className="flex h-14 items-center gap-3">
-                    <Icon icon="tabler:rocket" className="size-5" />
-                    <span className="text-sm lg:text-base">Solicitar sandbox</span>
-                  </span>
-                  <span className="absolute top-full flex h-14 items-center gap-3">
-                    <Icon icon="tabler:rocket" className="size-5" />
-                    <span className="text-sm lg:text-base">Solicitar sandbox</span>
-                  </span>
-                </span>
+              <Link href="/contact" className="group inline-flex h-14 items-center gap-3 rounded-full bg-brand-deep px-3.5 text-white shadow-xl transition-all duration-300 hover:scale-95 lg:px-8.5">
+                <Icon icon="tabler:rocket" className="size-5" />
+                <span className="text-sm lg:text-base">Solicitar sandbox</span>
               </Link>
 
-              <a
-                href={DOCS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group bg-default-200 relative inline-flex overflow-hidden rounded-full px-3.5 text-black transition-all duration-300 hover:scale-95 lg:px-8.5"
-              >
-                <span className="relative flex flex-col items-center transition-transform duration-300 group-hover:-translate-y-full">
-                  <span className="flex h-14 items-center gap-2.5">
-                    <Icon icon="tabler:book-2" className="size-5" />
-                    <span className="text-sm lg:text-base">Ver documentación</span>
-                  </span>
-                  <span className="absolute top-full flex h-14 items-center gap-2.5">
-                    <Icon icon="tabler:book-2" className="size-5" />
-                    <span className="text-sm lg:text-base">Ver documentación</span>
-                  </span>
-                </span>
-              </a>
+              <Link href="/docs" className="group bg-default-200 relative inline-flex h-14 items-center gap-2.5 rounded-full px-3.5 text-black transition-all duration-300 hover:scale-95 lg:px-8.5">
+                <Icon icon="tabler:book-2" className="size-5" />
+                <span className="text-sm lg:text-base">Ver documentación</span>
+              </Link>
             </div>
           </div>
 
@@ -132,7 +110,7 @@ const Download = () => {
 
       <Image src={cloud04} alt="" className="pointer-events-none absolute -bottom-12.5 -left-25 -z-20 h-72.5 w-218" />
 
-      <Image src={cloud01} alt="" className="pointer-events-none absolute inset-e-25 -bottom-25 -z-6 h-72.5 w-224 -translate-x-1/2 lg:z-10" />
+      <Image src={cloud01} alt="" className="pointer-events-none absolute inset-e-25 -bottom-25 -z-6 h-72.5 w-224 -translate-x-1/2" />
 
       <Image src={cloud04} alt="" className="pointer-events-none absolute inset-e-0 top-auto -bottom-50 z-0 h-87.5 w-full" />
     </section>

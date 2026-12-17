@@ -4,7 +4,6 @@ import logo from '@/assets/images/logo-conexusit.png'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { DOCS_URL } from '@/config/constants'
 import { FormEvent, useState } from 'react'
 
 export type FooterLink = {
@@ -21,7 +20,7 @@ export type SocialLink = {
 
 const pageLinks: FooterLink[] = [
   { label: 'Inicio', link: '/home', className: 'md:text-lg text-base text-default-600 hover:text-default-900 hover:underline underline-offset-4 decoration-2 transition-colors' },
-  { label: 'Documentación', link: DOCS_URL, className: 'md:text-lg text-base text-default-600 hover:text-default-900 hover:underline underline-offset-4 decoration-2 transition-colors' },
+  { label: 'Documentación', link: '/docs', className: 'md:text-lg text-base text-default-600 hover:text-default-900 hover:underline underline-offset-4 decoration-2 transition-colors' },
   { label: 'Precios', link: 'https://www.conexusit.com/facturacion-electronica-precios/', className: 'md:text-lg text-base text-default-600 hover:text-default-900 hover:underline underline-offset-4 decoration-2 transition-colors' },
   { label: 'Contacto', link: '/contact', className: 'md:text-lg text-base text-default-600 hover:text-default-900 hover:underline underline-offset-4 decoration-2 transition-colors' },
   { label: 'Sandbox', link: '/contact', className: 'md:text-lg text-base text-default-600 hover:text-default-900 hover:underline underline-offset-4 decoration-2 transition-colors' },

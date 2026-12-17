@@ -64,9 +64,9 @@ const Faq = () => {
     <section className="py-6 md:pb-10 lg:py-25">
       <div className="container">
         <div className="grid grid-cols-1 items-start gap-7.5 md:grid-cols-3 lg:grid-cols-12 lg:gap-25">
-          <div className="col-span-1 space-y-10 lg:col-span-5 lg:space-y-20">
+          <div className="col-span-1 space-y-10 lg:sticky lg:top-1/2 lg:col-span-5 lg:-translate-y-1/2 lg:space-y-20">
             <div className="space-y-4">
-              <span className="border-default-200 text-default-800 mb-2.5 inline-block rounded-full border bg-white px-5 py-1.5 text-sm font-medium">Preguntas frecuentes</span>
+              <span className="border-default-200 text-default-800 mb-2.5 inline-block rounded-full border bg-white px-5 py-1.5 text-sm font-medium">Ayuda</span>
               <h2 className="text-default-950 text-2xl leading-normal font-medium tracking-normal md:text-4xl lg:text-5xl">Preguntas frecuentes</h2>
             </div>
 
@@ -76,15 +76,8 @@ const Faq = () => {
               </div>
               <div className="space-y-6">
                 <h3 className="text-default-950 mb-3.5 text-xl font-medium md:text-2xl">¿No encuentras tu respuesta?</h3>
-                <Link href="/contact" className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-brand-deep px-8.5 text-nowrap text-white shadow-xl transition-all duration-300 hover:scale-95">
-                  <span className="relative inline-flex flex-col items-center transition-transform duration-300 group-hover:-translate-y-full">
-                    <span className="flex h-14 items-center gap-3">
-                      <span className="font-medium">Hablar con el equipo</span>
-                    </span>
-                    <span className="absolute top-full flex h-14 items-center gap-3">
-                      <span className="font-medium">Hablar con el equipo</span>
-                    </span>
-                  </span>
+                <Link href="/contact" className="group inline-flex h-14 items-center justify-center gap-3 rounded-full bg-brand-deep px-8.5 text-nowrap text-white shadow-xl transition-all duration-300 hover:scale-95">
+                  <span className="font-medium">Hablar con el equipo</span>
                 </Link>
               </div>
             </div>
