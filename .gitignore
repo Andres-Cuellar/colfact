@@ -1,11 +1,9 @@
 # dependencies
 node_modules
-docs-preview/node_modules
 
 # Next.js / build artifacts
 .next
 *.tsbuildinfo
-docs-preview/.docusaurus
 
 # local environment files
 .env
@@ -18,6 +16,8 @@ docs-preview/.docusaurus
 # OS files
 .DS_Store
 
-# Nota: docs-preview/build SÍ se versiona a propósito.
-# La ruta /docs de la app Next lo sirve en producción (Vercel no compila
-# docs-preview durante el build del proyecto principal).
+# Sandbox local de Docusaurus (no se versiona para que Vercel no lo detecte como proyecto)
+docs-preview/
+
+# Nota: docs-static/ SÍ se versiona a propósito.
+# Es el build estático que sirve la ruta /docs en producción; no contiene package.json ni config de Docusaurus.

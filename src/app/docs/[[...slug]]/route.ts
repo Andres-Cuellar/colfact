@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from 'next/server'
 
 export const dynamic = 'force-dynamic'
 
-const BUILD_DIR = path.join(process.cwd(), 'docs-preview', 'build')
+const BUILD_DIR = path.join(process.cwd(), 'docs-static')
 
 const MIME_TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -37,11 +37,11 @@ async function readIfExists(filePath: string) {
   }
 }
 
-export async function GET(_request: NextRequest, { params }: { params: Promise<{ slug?: string[] }> }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug = [] } = await params
 
   if (slug.length === 1 && (slug[0] === 'contact' || slug[0] === 'sandbox')) {
-    return NextResponse.redirect(new URL('/contact', process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3003'))
+    return NextResponse.redirect(new URL('/contact', request.url))
   }
 
   const safeSegments = slug.filter((segment) => segment && segment !== '.' && segment !== '..' && !segment.includes('\\'))
